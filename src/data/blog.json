@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Top Streetwear Trends in 2026",
+    "excerpt": "Streetwear is evolving faster than ever. We're seeing more tech-infused fabrics and bold, nostalgic silhouettes.",
+    "date": "2026-04-01",
+    "category": "TRENDS",
+    "image": "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=2574&auto=format&fit=crop"
+  },
+  {
+    "id": 2,
+    "title": "How to Style Oversized T-Shirts",
+    "excerpt": "The oversized look is all about balance. Learn how to pair your tees with the right bottoms and accessories.",
+    "date": "2026-03-15",
+    "category": "GUIDE",
+    "image": "https://images.unsplash.com/photo-1574015974293-817f0efebb1b?q=80&w=2574&auto=format&fit=crop"
+  },
+  {
+    "id": 3,
+    "title": "Why Streetwear is More Than Fashion",
+    "excerpt": "It's a movement. From art to music, streetwear influence is everywhere. We deep dive into the culture.",
+    "date": "2026-02-28",
+    "category": "CULTURE",
+    "image": "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=2574&auto=format&fit=crop"
+  }
+]

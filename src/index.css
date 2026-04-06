@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/* 
+  DRIPLET _ URBAN_STREETWEAR_FOUNDATION
+  Inspired by Urban Monkey. Premium Minimalist.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=Roboto+Mono:wght@400;500;700&display=swap');
+
+:root {
+  /* DRIPLET COLOR REPOSITORY */
+  --driplet-bg: #FFFFFF;
+  --driplet-fg: #000000;
+  --driplet-ghost: #F8F8F8;
+  --driplet-border: #EEEEEE;
+  --driplet-accent: #FF0000; /* Flagship Signal Red */
+  
+  /* TYPOGRAPHY MATRIX */
+  --font-main: 'Inter', sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
+  
+  /* SPACING ARCHITECTURE */
+  --space-unit: 0.5rem;
+  --space-8: 4rem;
+  --space-12: 6rem;
+  
+  /* TRANSITION DYNAMICS */
+  --transition-smooth: all 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+/* BASE PROTOCOL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--driplet-bg);
+  color: var(--driplet-fg);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  line-height: 1.4;
+}
+
+.container-wide {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+/* TYPOGRAPHY MODULAR SCALE */
+h1, .h1 {
+  font-size: clamp(3rem, 10vw, 10rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+
+h2, .h2 {
+  font-size: clamp(2rem, 6vw, 5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.font-black {
+  font-weight: 900;
+}
+
+.tracking-tight-extreme {
+  letter-spacing: -0.02em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+/* PREMIUM COMPONENTS */
+.btn-flagship {
+  background-color: var(--driplet-fg);
+  color: var(--driplet-bg);
+  padding: 1.5rem 4rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transition: var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  border: 1.5px solid var(--driplet-fg);
+}
+
+.btn-flagship:hover {
+  background-color: transparent;
+  color: var(--driplet-fg);
+}
+
+.btn-outline {
+  border: 1.5px solid var(--driplet-fg);
+  padding: 1rem 3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: var(--transition-smooth);
+  border-radius: 0;
+}
+
+.btn-outline:hover {
+  background-color: var(--driplet-fg);
+  color: var(--white);
+}
+
+/* PRODUCT BADGES */
+.badge-arrival {
+  background-color: var(--driplet-accent);
+  color: white;
+  padding: 2px 10px;
+  font-size: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 20;
+}
+
+.badge-status {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* PRODUCT GRID UTILITIES */
+.product-backdrop {
+  background-color: var(--driplet-ghost);
+  transition: var(--transition-smooth);
+  aspect-ratio: 1/1.25;
+  overflow: hidden;
+  position: relative;
+}
+
+/* MARQUEE PROTOCOL */
+.marquee-container {
+  background-color: var(--driplet-fg);
+  color: var(--driplet-bg);
+  padding: 0.4rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.marquee-content {
+  display: flex;
+  gap: 6rem;
+  animation: marquee 80s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--driplet-bg); }
+::-webkit-scrollbar-thumb { background: var(--driplet-fg); }
+
+/* ALIGNMENT UTILITIES */
+.section-pad { padding: var(--space-8) 0; }
+.section-pad-lg { padding: var(--space-12) 0; }

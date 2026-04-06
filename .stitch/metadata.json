@@ -1,0 +1,19 @@
+{
+  "name": "projects/11925986206819247510",
+  "projectId": "11925986206819247510",
+  "title": "Driplet Wears Redesign",
+  "visibility": "PRIVATE",
+  "projectType": "PROJECT_DESIGN",
+  "origin": "STITCH",
+  "deviceType": "DESKTOP",
+  "screens": {
+    "index": {
+      "id": "dd1673b9603243fb8751bd8f2ed29c37",
+      "sourceScreen": "projects/11925986206819247510/screens/dd1673b9603243fb8751bd8f2ed29c37",
+      "x": 0,
+      "y": 0,
+      "width": 2560,
+      "height": 7388
+    }
+  }
+}

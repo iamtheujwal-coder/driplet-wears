@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "name": "Oversized Black Tee",
+    "price": 799,
+    "category": "Oversized T-shirts",
+    "image": "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=2574&auto=format&fit=crop",
+    "description": "High-quality, heavy-weight cotton. 100% Cotton, 240 GSM.",
+    "sizes": ["S", "M", "L", "XL"]
+  },
+  {
+    "id": 2,
+    "name": "Graphic Anime Tee",
+    "price": 999,
+    "category": "Oversized T-shirts",
+    "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=2576&auto=format&fit=crop",
+    "description": "Bold graphic prints. Designed for the anime-culture enthusiast.",
+    "sizes": ["S", "M", "L", "XL"]
+  },
+  {
+    "id": 3,
+    "name": "Drip Hoodie",
+    "price": 1599,
+    "category": "Hoodies",
+    "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=2574&auto=format&fit=crop",
+    "description": "Soft inner lining, oversized silhouette, custom drip print.",
+    "sizes": ["M", "L", "XL"]
+  },
+  {
+    "id": 4,
+    "name": "Minimal White Tee",
+    "price": 699,
+    "category": "Oversized T-shirts",
+    "image": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=2574&auto=format&fit=crop",
+    "description": "Pure white, clean lines. A staple for every drip wardrobe.",
+    "sizes": ["S", "M", "L"]
+  },
+  {
+    "id": 5,
+    "name": "Street Cargo Pants",
+    "price": 1799,
+    "category": "Bottoms",
+    "image": "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?q=80&w=2574&auto=format&fit=crop",
+    "description": "Functional pockets, relaxed fit. Perfect for street style.",
+    "sizes": ["30", "32", "34", "36"]
+  },
+  {
+    "id": 6,
+    "name": "Driplet Logo Cap",
+    "price": 499,
+    "category": "Accessories",
+    "image": "https://images.unsplash.com/photo-1576850738804-2ec5099ca14b?q=80&w=2574&auto=format&fit=crop",
+    "description": "Durable cotton, embroidered logo. Adjustable fit.",
+    "sizes": ["One Size"]
+  }
+]
