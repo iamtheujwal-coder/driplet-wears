@@ -6,17 +6,25 @@ interface Product {
   price: number;
   category: string;
   image: string;
+  description?: string;
 }
 
 interface CartItem extends Product {
   quantity: number;
+  size?: string;
+}
+
+interface AddToCartParams {
+  product: Product;
+  quantity?: number;
+  size?: string;
 }
 
 interface CartContextType {
   cart: CartItem[];
-  addToCart: (product: Product) => void;
-  removeFromCart: (id: number) => void;
-  updateQuantity: (id: number, delta: number) => void;
+  addToCart: (params: AddToCartParams | Product) => void;
+  removeFromCart: (id: number, size?: string) => void;
+  updateQuantity: (id: number, delta: number, size?: string) => void;
   clearCart: () => void;
   totalItems: number;
   subtotal: number;
@@ -36,34 +44,50 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const showNotification = (message: string) => {
     setNotification({ message, show: true });
-    setTimeout(() => setNotification(null), 3000);
+    // Reset notification after 3 seconds
+    const timer = setTimeout(() => setNotification(null), 3000);
+    return () => clearTimeout(timer);
   };
 
   useEffect(() => {
     localStorage.setItem('driplet_cart', JSON.stringify(cart));
   }, [cart]);
 
-  const addToCart = (product: Product) => {
+  const addToCart = (input: AddToCartParams | Product) => {
+    let product: Product;
+    let quantity = 1;
+    let size: string | undefined;
+
+    if ('product' in input) {
+      product = input.product;
+      quantity = input.quantity || 1;
+      size = input.size;
+    } else {
+      product = input;
+    }
+
     setCart((prevCart) => {
-      const existingItem = prevCart.find((item) => item.id === product.id);
+      const existingItem = prevCart.find((item) => item.id === product.id && item.size === size);
       if (existingItem) {
         return prevCart.map((item) =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+          (item.id === product.id && item.size === size) 
+            ? { ...item, quantity: item.quantity + quantity } 
+            : item
         );
       }
-      return [...prevCart, { ...product, quantity: 1 }];
+      return [...prevCart, { ...product, quantity, size }];
     });
-    showNotification(`${product.name.toUpperCase()} // ADDED TO QUEUE`);
+    showNotification(`${product.name.toUpperCase()} // ALLOCATED TO BUNDLE`);
   };
 
-  const removeFromCart = (id: number) => {
-    setCart((prevCart) => prevCart.filter((item) => item.id !== id));
+  const removeFromCart = (id: number, size?: string) => {
+    setCart((prevCart) => prevCart.filter((item) => !(item.id === id && item.size === size)));
   };
 
-  const updateQuantity = (id: number, delta: number) => {
+  const updateQuantity = (id: number, delta: number, size?: string) => {
     setCart((prevCart) =>
       prevCart.map((item) => {
-        if (item.id === id) {
+        if (item.id === id && item.size === size) {
           const newQuantity = Math.max(1, item.quantity + delta);
           return { ...item, quantity: newQuantity };
         }

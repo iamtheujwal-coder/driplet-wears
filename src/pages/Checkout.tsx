@@ -1,280 +1,284 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useOrders } from '../context/OrderContext';
-import type { ShippingDetails } from '../context/OrderContext';
-import { Truck, CreditCard, ChevronRight, Lock, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Truck, CreditCard, ChevronLeft, ShoppingBag, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const Checkout = () => {
-  const navigate = useNavigate();
-  const { cart, subtotal, clearCart } = useCart();
-  const { placeOrder } = useOrders();
-  const [step, setStep] = useState(1);
-  const [isAuthorizing, setIsAuthorizing] = useState(false);
-  
-  const [shipping, setShipping] = useState<ShippingDetails>({
-    fullName: '',
-    email: '',
-    address: '',
-    city: '',
-    zip: ''
-  });
+    const { cart, subtotal, clearCart } = useCart();
+    const { placeOrder } = useOrders();
+    const navigate = useNavigate();
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setShipping(prev => ({ ...prev, [name]: value }));
-  };
+    const [shipping, setShipping] = useState({
+        fullName: '',
+        email: '',
+        address: '',
+        city: '',
+        state: '',
+        pinCode: ''
+    });
 
-  const handleNextStep = () => {
-    if (step < 3) setStep(step + 1);
-  };
+    const [paymentMethod, setPaymentMethod] = useState('card');
 
-  const handlePrevStep = () => {
-    if (step > 1) setStep(step - 1);
-  };
+    const shippingCost = subtotal > 1999 ? 0 : 150;
+    const total = subtotal + shippingCost;
 
-  const handleCompleteOrder = () => {
-    setIsAuthorizing(true);
-    // Simulate high-security authentication latency
-    setTimeout(() => {
-      const orderId = placeOrder(cart, subtotal, shipping);
-      clearCart();
-      navigate(`/order-success?id=${orderId}`);
-    }, 2500);
-  };
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        const orderId = placeOrder(cart, total, shipping);
+        clearCart();
+        navigate(`/order-success?id=${orderId}`);
+    };
 
-  if (cart.length === 0 && step !== 3) {
-    navigate('/shop');
-    return null;
-  }
-
-  const steps = [
-    { title: 'LOGISTICS', icon: <Truck size={14} /> },
-    { title: 'AUTH', icon: <CreditCard size={14} /> },
-    { title: 'VERIFY', icon: <CheckCircle2 size={14} /> }
-  ];
-
-  return (
-    <div className="min-h-screen bg-white pt-48 pb-32">
-      <div className="container-wide">
-        {/* CHECKOUT_HEADER */}
-        <div className="mb-24 flex flex-col md:flex-row justify-between items-end border-b border-black/5 pb-12 gap-8">
-           <motion.div
-             initial={{ opacity: 0, x: -30 }}
-             animate={{ opacity: 1, x: 0 }}
-             transition={{ duration: 0.8 }}
-           >
-             <button 
-                onClick={() => navigate('/cart')}
-                className="flex items-center gap-3 mono font-bold text-[10px] tracking-[0.4em] text-stone-300 hover:text-black transition-all uppercase mb-6"
-              >
-                <ArrowLeft size={14} /> ABORT_PROTOCOL
-              </button>
-             <h1 className="h1 lowercase">/ Checkout_Protocol</h1>
-           </motion.div>
-           
-           {/* STEP_TRACKER */}
-           <div className="flex items-center gap-12 mono text-[10px] font-bold tracking-widest bg-stone-50 px-8 py-4 border border-black/5">
-              {steps.map((s, i) => (
-                <div key={i} className="flex items-center gap-4">
-                  <div className={`w-6 h-6 flex items-center justify-center transition-all duration-500 ${step >= i + 1 ? 'text-black font-black' : 'text-stone-300'}`}>
-                     {step > i + 1 ? '0' + (i+1) : s.icon}
-                  </div>
-                  <span className={`${step === i + 1 ? 'text-black' : 'text-stone-300'} hidden sm:block`}>
-                    {s.title}
-                  </span>
-                  {i < steps.length - 1 && <div className="w-8 h-[1px] bg-stone-200 hidden sm:block mx-2"></div>}
-                </div>
-              ))}
-           </div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-24">
-          {/* FORM_SECTION */}
-          <div className="lg:col-span-7">
-            <AnimatePresence mode="wait">
-              {step === 1 && (
-                <motion.div
-                  key="step1"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  className="space-y-16"
-                >
-                  <div className="space-y-10">
-                    <span className="mono text-[10px] font-bold tracking-[0.3em] text-stone-400 uppercase block">01_DELIVERY_COORD</span>
-                    <div className="grid grid-cols-1 gap-12">
-                      <div className="border-b border-black/5 py-4 focus-within:border-black transition-colors">
-                         <label className="mono text-[9px] font-bold tracking-widest text-stone-300 uppercase block mb-2">FULL_IDENTITY</label>
-                         <input 
-                            name="fullName" value={shipping.fullName} onChange={handleInputChange}
-                            type="text" placeholder="GUEST_USER_00"
-                            className="w-full bg-transparent text-sm font-bold uppercase tracking-widest focus:outline-none"
-                         />
-                      </div>
-                      <div className="border-b border-black/5 py-4 focus-within:border-black transition-colors">
-                         <label className="mono text-[9px] font-bold tracking-widest text-stone-300 uppercase block mb-2">UPLINK_EMAIL</label>
-                         <input 
-                            name="email" value={shipping.email} onChange={handleInputChange}
-                            type="email" placeholder="IDENTITY@DRIPLET.COM"
-                            className="w-full bg-transparent text-sm font-bold uppercase tracking-widest focus:outline-none"
-                         />
-                      </div>
-                      <div className="border-b border-black/5 py-4 focus-within:border-black transition-colors">
-                         <label className="mono text-[9px] font-bold tracking-widest text-stone-300 uppercase block mb-2">SECTOR_ADDRESS</label>
-                         <input 
-                            name="address" value={shipping.address} onChange={handleInputChange}
-                            type="text" placeholder="STREET_INFO_UNIT"
-                            className="w-full bg-transparent text-sm font-bold uppercase tracking-widest focus:outline-none"
-                         />
-                      </div>
-                      <div className="grid grid-cols-2 gap-12">
-                        <div className="border-b border-black/5 py-4 focus-within:border-black transition-colors">
-                           <label className="mono text-[9px] font-bold tracking-widest text-stone-300 uppercase block mb-2">URBAN_HUB</label>
-                           <input 
-                              name="city" value={shipping.city} onChange={handleInputChange}
-                              type="text" placeholder="CITY_CODE"
-                              className="w-full bg-transparent text-sm font-bold uppercase tracking-widest focus:outline-none"
-                           />
-                        </div>
-                        <div className="border-b border-black/5 py-4 focus-within:border-black transition-colors">
-                           <label className="mono text-[9px] font-bold tracking-widest text-stone-300 uppercase block mb-2">POSTAL_LOG</label>
-                           <input 
-                              name="zip" value={shipping.zip} onChange={handleInputChange}
-                              type="text" placeholder="XXXXXX"
-                              className="w-full bg-transparent text-sm font-bold uppercase tracking-widest focus:outline-none"
-                           />
-                        </div>
-                      </div>
+    if (cart.length === 0) {
+        return (
+            <div className="min-h-screen pt-48 flex items-center justify-center bg-white">
+                <div className="text-center space-y-10 max-w-md px-10">
+                    <div className="w-32 h-32 bg-slate-50 rounded-full flex items-center justify-center mx-auto text-slate-200">
+                       <ShoppingBag size={64} />
                     </div>
-                  </div>
-                  
-                  <button onClick={handleNextStep} className="w-full bg-black text-white py-6 mono font-bold text-[11px] tracking-widest group flex items-center justify-center gap-4 hover:bg-stone-900 transition-colors">
-                    PROCEED_TO_AUTH <ChevronRight size={18} className="group-hover:translate-x-2 transition-transform" />
-                  </button>
-                </motion.div>
-              )}
-
-              {step === 2 && (
-                <motion.div
-                  key="step2"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  className="space-y-16"
-                >
-                  <div className="space-y-10">
-                    <span className="mono text-[10px] font-bold tracking-[0.3em] text-stone-400 uppercase block">02_AUTH_PAYMENT</span>
-                    <div className="bg-stone-50 border border-black/5 p-16 flex flex-col items-center text-center">
-                        <div className="p-8 rounded-full border border-black/5 bg-white mb-10">
-                           <Lock size={32} />
-                        </div>
-                        <h3 className="text-xl font-black italic tracking-tighter uppercase mb-6 leading-none">SECURE_HANDSHAKE_PENDING</h3>
-                        <p className="mono text-[10px] font-bold text-stone-400 tracking-widest uppercase max-w-sm mx-auto leading-loose">
-                           SYSTEM_READY_FOR_GUEST_BYPASS. <br /> CARD_DETAILS_PROCESSED_VIA_ENCRYPTED_TUNNEL.
-                        </p>
+                    <div className="space-y-4">
+                        <h2 className="h2 tracking-ultra-tight">Your bag is empty.</h2>
+                        <p className="text-slate-500 font-medium">Add some unique pieces to your collection before checking out.</p>
                     </div>
-                  </div>
-                  
-                  <div className="flex gap-4">
-                    <button onClick={handlePrevStep} className="flex-1 bg-stone-100 py-6 mono font-bold text-[11px] tracking-widest hover:bg-stone-200 transition-colors">BACK</button>
-                    <button onClick={handleNextStep} className="flex-[2] bg-black text-white py-6 mono font-bold text-[11px] tracking-widest hover:bg-stone-900 transition-colors uppercase">INITIALIZE_HANDSHAKE</button>
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 3 && (
-                <motion.div
-                  key="step3"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="space-y-16"
-                >
-                  <div className="space-y-12">
-                    <span className="mono text-[10px] font-bold tracking-[0.3em] text-stone-400 uppercase block">03_VERIFY_ORDER</span>
-                    
-                    <div className="grid grid-cols-1 gap-12">
-                        <div className="bg-stone-50 p-10 border border-black/5">
-                            <span className="mono text-[9px] font-bold tracking-[0.4em] text-stone-300 uppercase block mb-6">SHIPPING_MANIFEST</span>
-                            <div className="space-y-2">
-                               <p className="text-sm font-black uppercase tracking-widest leading-none">{shipping.fullName}</p>
-                               <p className="mono text-[11px] font-bold uppercase tracking-widest text-stone-400">{shipping.address}, {shipping.city} {shipping.zip}</p>
-                            </div>
-                        </div>
-                        
-                        <div className="border border-black/5 p-10">
-                            <span className="mono text-[9px] font-bold tracking-[0.4em] text-stone-300 uppercase block mb-8">ASSET_VERIFICATION</span>
-                            <div className="space-y-8">
-                                {cart.map(item => (
-                                    <div key={item.id} className="flex justify-between items-center group">
-                                        <div className="flex items-center gap-6">
-                                            <div className="w-12 aspect-[3/4] bg-stone-100 overflow-hidden grayscale">
-                                                <img src={item.image} className="w-full h-full object-cover" />
-                                            </div>
-                                            <div className="space-y-1">
-                                                <h4 className="mono text-[11px] font-bold uppercase tracking-widest">{item.name}</h4>
-                                                <p className="mono text-[9px] font-bold text-stone-300 uppercase">QTY: {item.quantity}</p>
-                                            </div>
-                                        </div>
-                                        <span className="mono text-[12px] font-bold">${(item.price * item.quantity).toFixed(2)}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                  </div>
-                  
-                  <div className="flex gap-4">
-                    <button onClick={handlePrevStep} className="flex-1 bg-stone-100 py-6 mono font-bold text-[11px] tracking-widest hover:bg-stone-200 transition-colors uppercase">REEDIT</button>
-                    <button 
-                        onClick={handleCompleteOrder} 
-                        disabled={isAuthorizing}
-                        className="flex-[2] bg-black text-white py-6 mono font-bold text-[11px] tracking-widest hover:bg-stone-900 transition-colors disabled:opacity-50 disabled:cursor-wait"
-                    >
-                        {isAuthorizing ? 'SYNCHRONIZING...' : 'FINALIZE_ACQUISITION_V1'}
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* SUMMARY_SIDEBAR */}
-          <div className="lg:col-span-5">
-            <div className="bg-white border border-black/5 p-12 space-y-12 lg:sticky lg:top-48">
-                <div>
-                   <span className="mono text-[10px] font-bold tracking-[0.3em] text-stone-300 block mb-6 uppercase">SYSTEM_TOTALS</span>
-                   <h2 className="h2 italic leading-none">ORDER_LOG</h2>
-                </div>
-                
-                <div className="space-y-8">
-                    <div className="flex justify-between items-center mono text-[10px] font-bold tracking-[0.1em] uppercase text-stone-500">
-                        <span>SUBTOTAL</span>
-                        <span className="text-black">${subtotal.toFixed(2)}</span>
-                    </div>
-                    <div className="flex justify-between items-center mono text-[10px] font-bold tracking-[0.1em] uppercase text-stone-500">
-                        <span>LOGISTICS_EST</span>
-                        <span className="text-black italic">FREE_FLOW</span>
-                    </div>
-                    <div className="h-[1px] bg-black/5"></div>
-                    <div className="flex justify-between items-end">
-                        <span className="mono text-[11px] font-bold text-stone-400 uppercase pb-1">GRAND_TOTAL</span>
-                        <span className="text-5xl font-black tracking-tighter leading-none italic">${subtotal.toFixed(2)}</span>
-                    </div>
-                </div>
-
-                <div className="pt-12 border-t border-black/5">
-                   <p className="mono text-[9px] font-bold text-stone-300 tracking-widest uppercase leading-loose text-center">
-                      SECURE_ORDER_PROTOCOL_ACTIVATED. <br /> ALL_TRANSACTIONS_ENCRYPTED_VSH_IV.
-                   </p>
+                    <Link to="/shop" className="btn-primary w-full py-5 inline-flex items-center justify-center gap-3">
+                        <ChevronLeft size={20} />
+                        Back to Shop
+                    </Link>
                 </div>
             </div>
-          </div>
+        );
+    }
+
+    return (
+        <div className="min-h-screen bg-white pt-48 pb-32">
+            <div className="container-wide">
+                <div className="max-w-7xl mx-auto">
+                    {/* PAGE HEADER */}
+                    <div className="mb-20 flex flex-col md:flex-row justify-between items-end gap-10">
+                        <div className="space-y-6">
+                           <span className="text-[10px] font-black tracking-[0.5em] text-indigo-700 uppercase">Step 02 / Payment & Logistics</span>
+                           <h1 className="h1 tracking-ultra-tight">Checkout.</h1>
+                        </div>
+                        <Link to="/cart" className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 hover:text-indigo-700 transition-colors flex items-center gap-2 pb-2 border-b border-slate-100">
+                           <ChevronLeft size={14} /> BACK TO SELECTION
+                        </Link>
+                    </div>
+
+                    <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-20">
+                        {/* LEFT: Shipping & Payment */}
+                        <div className="lg:col-span-7 space-y-16">
+                            {/* Shipping Section */}
+                            <div className="space-y-10">
+                                <div className="flex items-center gap-6">
+                                    <div className="w-14 h-14 bg-slate-50 text-indigo-700 rounded-[1.25rem] flex items-center justify-center border border-slate-100">
+                                        <Truck size={24} />
+                                    </div>
+                                    <div className="space-y-1">
+                                       <h2 className="text-2xl font-black tracking-ultra-tight">Shipping Information</h2>
+                                       <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Where should we deliver your curation?</p>
+                                    </div>
+                                </div>
+                                
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-10 bg-slate-50/50 rounded-[3rem] border border-slate-100">
+                                    <div className="space-y-2">
+                                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Full Name</label>
+                                        <input 
+                                            required 
+                                            type="text" 
+                                            className="w-full bg-white px-6 py-4 rounded-2xl border border-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 font-bold text-slate-900 transition-all" 
+                                            placeholder="John Doe"
+                                            value={shipping.fullName}
+                                            onChange={(e) => setShipping({...shipping, fullName: e.target.value})}
+                                        />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Email Address</label>
+                                        <input 
+                                            required 
+                                            type="email" 
+                                            className="w-full bg-white px-6 py-4 rounded-2xl border border-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 font-bold text-slate-900 transition-all" 
+                                            placeholder="john@example.com"
+                                            value={shipping.email}
+                                            onChange={(e) => setShipping({...shipping, email: e.target.value})}
+                                        />
+                                    </div>
+                                    <div className="md:col-span-2 space-y-2">
+                                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Street Address</label>
+                                        <input 
+                                            required 
+                                            type="text" 
+                                            className="w-full bg-white px-6 py-4 rounded-2xl border border-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 font-bold text-slate-900 transition-all" 
+                                            placeholder="123 Signature Street, Floor 4"
+                                            value={shipping.address}
+                                            onChange={(e) => setShipping({...shipping, address: e.target.value})}
+                                        />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">City</label>
+                                        <input 
+                                            required 
+                                            type="text" 
+                                            className="w-full bg-white px-6 py-4 rounded-2xl border border-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 font-bold text-slate-900 transition-all" 
+                                            placeholder="Mumbai"
+                                            value={shipping.city}
+                                            onChange={(e) => setShipping({...shipping, city: e.target.value})}
+                                        />
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <div className="space-y-2">
+                                            <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">State</label>
+                                            <input 
+                                                required 
+                                                type="text" 
+                                                className="w-full bg-white px-6 py-4 rounded-2xl border border-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 font-bold text-slate-900 transition-all" 
+                                                placeholder="MH"
+                                                value={shipping.state}
+                                                onChange={(e) => setShipping({...shipping, state: e.target.value})}
+                                            />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">PIN Code</label>
+                                            <input 
+                                                required 
+                                                type="text" 
+                                                className="w-full bg-white px-6 py-4 rounded-2xl border border-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 font-bold text-slate-900 transition-all" 
+                                                placeholder="400001"
+                                                value={shipping.pinCode}
+                                                onChange={(e) => setShipping({...shipping, pinCode: e.target.value})}
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Payment Section */}
+                            <div className="space-y-10">
+                                <div className="flex items-center gap-6">
+                                    <div className="w-14 h-14 bg-slate-50 text-indigo-700 rounded-[1.25rem] flex items-center justify-center border border-slate-100">
+                                        <CreditCard size={24} />
+                                    </div>
+                                    <div className="space-y-1">
+                                       <h2 className="text-2xl font-black tracking-ultra-tight">Method of Payment</h2>
+                                       <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Select your preferred secure transaction method</p>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div 
+                                        onClick={() => setPaymentMethod('card')}
+                                        className={`p-8 rounded-[2.5rem] border-2 cursor-pointer transition-all relative group overflow-hidden ${
+                                            paymentMethod === 'card' 
+                                            ? 'border-indigo-700 bg-white shadow-xl shadow-indigo-600/10' 
+                                            : 'border-slate-50 bg-slate-50 hover:bg-white hover:border-slate-200'
+                                        }`}
+                                    >
+                                        <div className="flex justify-between items-start mb-6">
+                                            <CreditCard size={32} className={paymentMethod === 'card' ? 'text-indigo-700' : 'text-slate-300'} />
+                                            <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                                                paymentMethod === 'card' ? 'border-indigo-700 bg-indigo-700 text-white' : 'border-slate-200'
+                                            }`}>
+                                                {paymentMethod === 'card' && <CheckCircle2 size={16} />}
+                                            </div>
+                                        </div>
+                                        <h3 className={`text-xl font-black ${paymentMethod === 'card' ? 'text-slate-900' : 'text-slate-400'}`}>Card Payment</h3>
+                                        <p className={`text-[10px] font-bold uppercase tracking-widest mt-2 ${paymentMethod === 'card' ? 'text-indigo-700' : 'text-slate-400'}`}>128-bit Encrypted</p>
+                                    </div>
+
+                                    <div 
+                                        onClick={() => setPaymentMethod('cod')}
+                                        className={`p-8 rounded-[2.5rem] border-2 cursor-pointer transition-all relative group overflow-hidden ${
+                                            paymentMethod === 'cod' 
+                                            ? 'border-indigo-700 bg-white shadow-xl shadow-indigo-600/10' 
+                                            : 'border-slate-50 bg-slate-50 hover:bg-white hover:border-slate-200'
+                                        }`}
+                                    >
+                                        <div className="flex justify-between items-start mb-6">
+                                            <div className={`text-3xl font-black italic rounded-full ${paymentMethod === 'cod' ? 'text-indigo-700' : 'text-slate-300'}`}>₹</div>
+                                            <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                                                paymentMethod === 'cod' ? 'border-indigo-700 bg-indigo-700 text-white' : 'border-slate-200'
+                                            }`}>
+                                                {paymentMethod === 'cod' && <CheckCircle2 size={16} />}
+                                            </div>
+                                        </div>
+                                        <h3 className={`text-xl font-black ${paymentMethod === 'cod' ? 'text-slate-900' : 'text-slate-400'}`}>Cash on Delivery</h3>
+                                        <p className={`text-[10px] font-bold uppercase tracking-widest mt-2 ${paymentMethod === 'cod' ? 'text-indigo-700' : 'text-slate-400'}`}>Pay at your doorstep</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* RIGHT: Order Summary */}
+                        <div className="lg:col-span-5">
+                            <div className="bg-white p-12 rounded-[3rem] shadow-premium border border-slate-100 sticky top-48">
+                                <h2 className="text-2xl font-black tracking-ultra-tight mb-12">Order Summary</h2>
+                                
+                                <div className="space-y-8 max-h-[400px] overflow-y-auto pr-4 mb-12 thin-scrollbar scroll-smooth">
+                                    {cart.map((item, idx) => (
+                                        <motion.div 
+                                            initial={{ opacity: 0, x: 20 }}
+                                            animate={{ opacity: 1, x: 0 }}
+                                            transition={{ delay: idx * 0.1 }}
+                                            key={`${item.id}-${item.size}`} 
+                                            className="flex gap-6 items-center"
+                                        >
+                                            <div className="w-24 aspect-[3/4] bg-slate-50 rounded-2xl overflow-hidden flex-shrink-0 group">
+                                                <img src={item.image} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt={item.name} />
+                                            </div>
+                                            <div className="flex-1 space-y-2">
+                                                <h4 className="font-black text-slate-900 tracking-tight">{item.name}</h4>
+                                                <div className="flex items-center gap-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                                   <span>Qty: {item.quantity}</span>
+                                                   <span className="w-1 h-1 bg-slate-200 rounded-full"></span>
+                                                   <span>Size: {item.size}</span>
+                                                </div>
+                                                <p className="font-black text-slate-900 text-lg">₹{item.price * item.quantity}</p>
+                                            </div>
+                                        </motion.div>
+                                    ))}
+                                </div>
+
+                                <div className="space-y-6 pt-10 border-t border-slate-50 mb-12">
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Subtotal</span>
+                                        <span className="text-sm font-black text-slate-900">₹{subtotal}</span>
+                                    </div>
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Premium Shipping</span>
+                                        <span className={shippingCost === 0 ? 'text-indigo-700 text-[10px] font-black uppercase tracking-widest' : 'text-sm font-black text-slate-900'}>
+                                           {shippingCost > 0 ? `₹${shippingCost}` : 'COMPLIMENTARY'}
+                                        </span>
+                                    </div>
+                                    <div className="pt-8 border-t border-slate-50 flex justify-between items-end pb-2">
+                                        <div className="space-y-1">
+                                           <span className="text-[10px] font-black text-slate-900 uppercase tracking-widest">Grand Total</span>
+                                           <p className="text-[8px] text-slate-400 font-bold uppercase tracking-widest">Inclusive of all taxes</p>
+                                        </div>
+                                        <span className="text-4xl font-black text-slate-900 leading-none tracking-ultra-tight">₹{total}</span>
+                                    </div>
+                                </div>
+
+                                <div className="space-y-6">
+                                    <button 
+                                        type="submit" 
+                                        className="btn-primary w-full py-5 text-xl flex items-center justify-center gap-3 shadow-xl shadow-indigo-600/20 active:scale-95 group"
+                                    >
+                                        Place Order <ArrowRight size={22} className="group-hover:translate-x-1 transition-transform" />
+                                    </button>
+                                    
+                                    <div className="flex items-center justify-center gap-3 p-4 bg-slate-50 rounded-2xl">
+                                       <ShieldCheck size={20} className="text-indigo-700" />
+                                       <span className="text-[10px] font-black text-slate-900 uppercase tracking-widest">Secure Premium Checkout</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  );
+    );
 };
 
 export default Checkout;

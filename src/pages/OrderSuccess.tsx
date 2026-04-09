@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
 import { useSearchParams, Link } from 'react-router-dom';
-import { CheckCircle, Truck, Package, Copy } from 'lucide-react';
+import { CheckCircle2, Truck, Package, Copy, ShoppingBag, Calendar, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 
 const OrderSuccess = () => {
   const [searchParams] = useSearchParams();
-  const orderId = searchParams.get('id') || 'DRP-XXXXX';
+  const orderId = searchParams.get('id') || 'DRP-77291';
   const [copied, setCopied] = useState(false);
 
   const copyToClipboard = () => {
@@ -15,64 +15,110 @@ const OrderSuccess = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--noir-bg)] pt-32 pb-24 overflow-hidden relative">
-      {/* Background Decorative Element */}
+    <div className="min-h-screen bg-white pt-48 pb-32 overflow-hidden relative">
+      {/* BACKGROUND DECORATIVE ELEMENT */}
       <motion.div 
         initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 0.05, scale: 1 }}
-        transition={{ duration: 2 }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[30vw] font-black text-white italic tracking-tighter select-none pointer-events-none"
+        animate={{ opacity: 0.02, scale: 1 }}
+        transition={{ duration: 3 }}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[45vw] font-black text-slate-900 select-none pointer-events-none uppercase -z-0 tracking-tighter"
       >
-        SUCCESS
+        ADOREO
       </motion.div>
 
-      <div className="container max-w-2xl relative z-10 text-center">
+      <div className="container max-w-3xl relative z-10 px-6 mx-auto">
         <motion.div
            initial={{ opacity: 0, y: 30 }}
            animate={{ opacity: 1, y: 0 }}
-           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-           className="glass-card p-16 space-y-12 border-[var(--noir-primary)] border-t-4"
+           transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
+           className="bg-white p-12 sm:p-20 space-y-16 shadow-premium rounded-[4rem] border border-slate-50 text-center"
         >
-          <div className="flex flex-col items-center space-y-8">
-            <div className="w-24 h-24 rounded-full bg-[var(--noir-primary)]/10 flex items-center justify-center text-[var(--noir-primary)] border border-[var(--noir-primary)] shadow-[0_0_30px_rgba(var(--noir-primary-rgb),0.2)]">
-                <CheckCircle size={48} className="animate-pulse" />
+          {/* SUCCESS INDICATOR */}
+          <div className="flex flex-col items-center space-y-10">
+            <div className="relative">
+               <motion.div 
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1.5, opacity: 0 }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                  className="absolute inset-0 bg- param($m) $m.Value -replace 'blue-', 'indigo-'  rounded-full"
+               />
+               <div className="w-28 h-28 bg-indigo-700 text-white rounded-full flex items-center justify-center shadow-xl shadow-indigo-600/20 relative z-10">
+                   <CheckCircle2 size={56} strokeWidth={2} />
+               </div>
             </div>
-            <div className="space-y-4">
-                <h1 className="text-4xl font-black uppercase tracking-tighter italic text-white">TRANSACTION_COMPLETE.</h1>
-                <p className="text-[10px] font-black tracking-[0.4em] text-zinc-500 uppercase italic">YOUR_ASSET_ACQUISITION_HAS_BEEN_AUTHORIZED.</p>
+            <div className="space-y-6">
+                <span className="text-[10px] font-black tracking-[0.5em] text-indigo-700 uppercase">Order Confirmed / Payment Success</span>
+                <h1 className="h1 tracking-ultra-tight">A New Curation Begins.</h1>
+                <p className="text-xl text-slate-500 font-medium max-w-md mx-auto">
+                    Your selection has been received. Our artisans are now preparing your pieces for their journey.
+                </p>
             </div>
           </div>
 
-          <div className="bg-zinc-950/50 border border-zinc-900 rounded-sm p-10 space-y-8">
+          {/* ORDER IDENTIFIER */}
+          <div className="bg-slate-50 p-10 space-y-8 rounded-[3rem] border border-slate-100">
              <div className="space-y-4">
-                <span className="text-[9px] font-black tracking-[0.5em] text-zinc-600 uppercase">UNIQUE_ORDER_IDENTIFIER</span>
-                <div className="flex items-center justify-center gap-6">
-                    <span className="text-3xl font-black tracking-tighter text-[var(--noir-primary)] italic underline underline-offset-8 decoration-zinc-800">{orderId}</span>
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Order Identifier</p>
+                <div className="flex items-center justify-center gap-6 py-6 bg-white rounded-3xl border border-slate-50 shadow-sm px-10 group">
+                    <span className="text-3xl font-black tracking-ultra-tight text-slate-900">{orderId}</span>
                     <button 
                         onClick={copyToClipboard}
-                        className="p-3 bg-zinc-900 rounded-sm hover:bg-zinc-800 transition-all text-zinc-400 hover:text-white"
-                        title="COPY_ID"
+                        className="w-14 h-14 bg-slate-50 text-slate-400 hover:text-indigo-700 hover:bg- param($m) $m.Value -replace 'blue-', 'indigo-'  transition-all rounded-2xl flex items-center justify-center active:scale-90"
+                        title="Copy Order ID"
                     >
-                        {copied ? <CheckCircle size={18} className="text-[var(--noir-primary)]" /> : <Copy size={18} />}
+                        {copied ? <CheckCircle2 size={24} className="text-indigo-700" /> : <Copy size={24} />}
                     </button>
                 </div>
-                <p className="text-[8px] font-bold text-zinc-700 tracking-widest uppercase italic mt-4">STORE_THIS_ID_FOR_LOGISTICS_TRACKING</p>
+             </div>
+             <div className="flex items-center justify-center gap-3">
+                <Sparkles size={16} className="text-indigo-700" />
+                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em]">A receipt has been dispatched to your email.</p>
              </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-8">
-             <Link to={`/tracking?id=${orderId}`} className="btn-primary group flex items-center justify-center gap-4 py-8">
-                TRACK_LOGISTICS <Truck size={18} className="group-hover:translate-x-2 transition-transform" />
+          {/* ACTION BUTTONS */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+             <Link to={`/tracking?id=${orderId}`} className="btn-primary py-5 px-10 text-lg shadow-xl shadow-indigo-600/10 flex items-center justify-center rounded-2xl">
+                Track Shipment
+                <Truck size={22} className="ml-2" />
              </Link>
-             <Link to="/shop" className="btn-secondary group flex items-center justify-center gap-4 py-8">
-                RETURN_TO_STORE <Package size={18} className="group-hover:scale-110 transition-transform" />
+             <Link to="/shop" className="btn-secondary py-5 px-10 text-lg flex items-center justify-center rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] border-slate-200">
+                Continue Curating
+                <ShoppingBag size={22} className="ml-2" />
              </Link>
           </div>
 
-          <div className="pt-8 border-t border-zinc-900 flex justify-between items-center text-[8px] font-black tracking-[0.2em] text-zinc-700 uppercase italic">
-             <span>SYSTEM: LIVE</span>
-             <span>EST_DELIVERY: 3_5_DAYS</span>
-             <span>NODE: URBAN_HUB</span>
+          {/* LOGISTICS INSIGHTS */}
+          <div className="pt-16 border-t border-slate-50 grid grid-cols-1 sm:grid-cols-3 gap-10">
+             <div className="flex flex-col items-center gap-4">
+                <div className="w-14 h-14 bg-slate-50 text-slate-400 rounded-2xl flex items-center justify-center border border-slate-100 mb-2">
+                    <Calendar size={24} />
+                </div>
+                <div className="text-center">
+                   <p className="text-[10px] font-black text-slate-900 uppercase tracking-widest mb-2 leading-none">Estimate</p>
+                   <p className="text-[12px] text-indigo-700 font-black tracking-widest uppercase">3-5 BUSINESS DAYS</p>
+                </div>
+             </div>
+             
+             <div className="flex flex-col items-center gap-4">
+                <div className="w-14 h-14 bg-slate-50 text-slate-400 rounded-2xl flex items-center justify-center border border-slate-100 mb-2">
+                    <Package size={24} />
+                </div>
+                <div className="text-center">
+                   <p className="text-[10px] font-black text-slate-900 uppercase tracking-widest mb-2 leading-none">Current Status</p>
+                   <p className="text-[12px] text-indigo-700 font-black tracking-widest uppercase">QUALITY QUEUE</p>
+                </div>
+             </div>
+
+             <div className="flex flex-col items-center gap-4">
+                <div className="w-14 h-14 bg-slate-50 text-slate-400 rounded-2xl flex items-center justify-center border border-slate-100 mb-2">
+                    <Truck size={24} />
+                </div>
+                <div className="text-center">
+                   <p className="text-[10px] font-black text-slate-900 uppercase tracking-widest mb-2 leading-none">Courier</p>
+                   <p className="text-[12px] text-indigo-700 font-black tracking-widest uppercase">PREMIUM EXPRESS</p>
+                </div>
+             </div>
           </div>
         </motion.div>
       </div>

@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { Heart } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ShoppingCart } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
 interface Product {
@@ -8,66 +8,68 @@ interface Product {
   price: number;
   image: string;
   category: string;
+  isNew?: boolean;
 }
 
-interface ProductCardProps {
-  product: Product;
-}
-
-const ProductCard = ({ product }: ProductCardProps) => {
+const ProductCard = ({ product }: { product: Product }) => {
   const { addToCart } = useCart();
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="group cursor-pointer"
-    >
-      <div className="product-backdrop relative overflow-hidden bg-[#f6f6f6]">
-        <img 
-          src={product.image} 
-          alt={product.name} 
-          className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-105"
-        />
+    <div className="product-card group relative flex flex-col h-full bg-white">
+      {/* Product Image */}
+      <div className="product-image-container flex-shrink-0">
+        <Link to={`/product/${product.id}`} className="block w-full h-full">
+          <img 
+            src={product.image} 
+            alt={product.name}
+            className="product-image"
+            loading="lazy"
+          />
+        </Link>
         
-        {/* TOP_LEFT: BADGE */}
-        <div className="badge-arrival">
-           NEW ARRIVAL
+        {/* Badges */}
+        <div className="absolute top-3 left-3 flex flex-col gap-2 z-10">
+           {product.isNew && (
+             <span className="bg-indigo-700 text-white px-2 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-wider rounded-sm shadow-sm">
+               New
+             </span>
+           )}
         </div>
 
-        {/* TOP_RIGHT: WISHLIST */}
-        <button className="absolute top-4 right-4 z-20 p-2 bg-white/80 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-white hover:scale-110">
-          <Heart size={16} className="text-stone-400 group-hover:text-black transition-colors" />
-        </button>
-
-        {/* BOTTOM_OVERLAY: QUICK_ADD */}
-        <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8 p-4">
-            <button 
-                onClick={(e) => {
-                  e.preventDefault();
-                  addToCart(product);
-                }}
-                className="w-full bg-white text-black py-4 text-[10px] font-black tracking-[0.2em] uppercase transition-all hover:bg-black hover:text-white transform translate-y-4 group-hover:translate-y-0 duration-500"
-            >
-                ADD TO CART
-            </button>
-        </div>
-      </div>
-
-      <div className="mt-4 space-y-1">
-        <h3 className="text-xs font-black tracking-wider uppercase text-black">
-          {product.name}
-        </h3>
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-bold text-stone-900 group-hover:text-black">
-            ${product.price.toFixed(2)}
-          </span>
-          {/* OPTIONAL: ADD UNIT_REF IF NEEDED BUT KEEP MINIMAL */}
+        {/* Quick Add Button */}
+        <div className="absolute bottom-4 left-0 right-0 px-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 z-20">
+           <button 
+             onClick={(e) => {
+               e.preventDefault();
+               addToCart({ ...product, quantity: 1 })
+             }}
+             className="w-full bg-white text-slate-900 border border-slate-200 py-3 font-semibold text-sm flex items-center justify-center gap-2 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-colors rounded-md shadow-lg"
+           >
+              <ShoppingCart size={16} />
+              Quick Add
+           </button>
         </div>
       </div>
-    </motion.div>
+
+      {/* Product Information */}
+      <div className="p-5 flex flex-col flex-1">
+        <div className="mb-2">
+           <p className="text-xs text-slate-500 font-medium uppercase tracking-wider mb-1">
+              {product.category}
+           </p>
+           <h3 className="text-base font-bold text-slate-900 leading-tight group-hover:text-indigo-700 transition-colors line-clamp-2">
+              <Link to={`/product/${product.id}`}>{product.name}</Link>
+           </h3>
+        </div>
+        
+        <div className="mt-auto pt-4 flex items-center justify-between">
+           <p className="text-lg font-black text-slate-900">₹{product.price}</p>
+           <div className="flex gap-1">
+              {/* Optional Color dots if we want to show variants later */}
+           </div>
+        </div>
+      </div>
+    </div>
   );
 };
 

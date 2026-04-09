@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Send, Globe, ArrowRight } from 'lucide-react';
+import { Mail, Send, Globe, ArrowRight, MessageSquare, Phone, MapPin, CheckCircle2 } from 'lucide-react';
 import { useState } from 'react';
 
 const Contact = () => {
@@ -12,37 +12,40 @@ const Contact = () => {
   };
 
   const locations = [
-    { city: "LONDON", region: "EU_WEST_NODE", address: "UNIT_9, SHOREDITCH_GRID" },
-    { city: "NEO_TOKYO", region: "JP_EAST_NODE", address: "LEVEL_42, SHIBUYA_BLOCK" },
-    { city: "NEW_YORK", region: "US_EAST_NODE", address: "STREET_101, NEON_DISTRICT" }
+    { city: "Mumbai", region: "Headquarters", address: "Unit 9, Bandra East, Mumbai 400051" },
+    { city: "Delhi", region: "Flagship Store", address: "Level 2, Connaught Place, New Delhi 110001" },
+    { city: "Bengaluru", region: "Design Studio", address: "Tech Park Rd, Indiranagar, Bengaluru 560038" }
   ];
 
   return (
-    <div className="min-h-screen bg-[var(--noir-bg)] pt-32 pb-24">
-      <div className="container">
-        {/* Header - Industrial Protocol */}
-        <div className="relative mb-24 overflow-hidden py-10">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1 }}
-          >
-            <span className="text-[var(--noir-secondary)] font-bold tracking-[0.5em] text-[10px] mb-6 block uppercase flex items-center gap-3">
-               <div className="w-1.5 h-1.5 bg-[var(--noir-secondary)] animate-pulse"></div> UPLINK_INITIATED // COMMS_ESTABLISHED
-            </span>
-            <h1 className="text-7xl md:text-9xl font-black tracking-tighter uppercase leading-none italic text-transparent stroke-noir">
-               TRANSMISSION: <span className="text-[var(--noir-on-surface)] not-italic underline decoration-[var(--noir-primary)] decoration-4 underline-offset-8">INPUT.</span>
-            </h1>
-          </motion.div>
+    <div className="min-h-screen bg-white pt-32 pb-32">
+      <div className="container px-6">
+        {/* Contact Header */}
+        <div className="mb-24 border-b border-slate-100 pb-16">
+           <motion.div
+             initial={{ opacity: 0, y: 30 }}
+             animate={{ opacity: 1, y: 0 }}
+             transition={{ duration: 0.8 }}
+             className="max-w-2xl"
+           >
+             <div className="flex items-center gap-4 mb-6">
+                <span className="text-[10px] font-black tracking-[0.4em] text-indigo-700 uppercase">Contact Us</span>
+             </div>
+             <h1 className="text-6xl md:text-8xl font-black tracking-tighter text-slate-900 leading-[0.9]">
+               Get in <br /><span className="text-indigo-700 italic">Touch.</span>
+             </h1>
+             <p className="mt-8 text-lg font-medium text-slate-500 leading-relaxed">
+                Have a question about an order, a product, or just want to say hi? We're here to help.
+             </p>
+           </motion.div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
           {/* Contact Details & Locations */}
-          <div className="space-y-24">
+          <div className="space-y-20">
             <div className="space-y-12">
                <div className="flex items-center gap-4">
-                  <Globe size={18} className="text-[var(--noir-primary)]" />
-                  <span className="text-[9px] font-black tracking-[0.5em] text-zinc-500 uppercase">LOCATION_NODES</span>
+                  <span className="text-[10px] font-black tracking-[0.4em] text-slate-400 uppercase">Our Locations</span>
                </div>
                
                <div className="grid gap-12">
@@ -53,11 +56,11 @@ const Contact = () => {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.1 }}
-                      className="group flex flex-col gap-2 border-l-2 border-zinc-900 pl-8 hover:border-[var(--noir-primary)] transition-all duration-500"
+                      className="group flex flex-col gap-2 p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border- param($m) $m.Value -replace 'blue-', 'indigo-'  hover:bg- param($m) $m.Value -replace 'blue-', 'indigo-'  transition-all duration-500"
                     >
-                        <span className="text-[8px] font-black text-zinc-600 tracking-[0.4em] uppercase">{loc.region}</span>
-                        <h3 className="text-2xl font-black uppercase tracking-tighter italic group-hover:text-white transition-colors">{loc.city}</h3>
-                        <p className="text-[9px] font-bold text-zinc-500 tracking-widest uppercase italic">{loc.address}</p>
+                        <span className="text-[10px] font-black text-indigo-700 tracking-widest uppercase">{loc.region}</span>
+                        <h3 className="text-3xl font-black text-slate-900 tracking-tight">{loc.city}</h3>
+                        <p className="text-sm font-medium text-slate-500">{loc.address}</p>
                     </motion.div>
                   ))}
                </div>
@@ -65,108 +68,113 @@ const Contact = () => {
 
             <div className="space-y-12">
                <div className="flex items-center gap-4">
-                  <Mail size={18} className="text-[var(--noir-secondary)]" />
-                  <span className="text-[9px] font-black tracking-[0.5em] text-zinc-500 uppercase">DIRECT_CHANNELS</span>
+                  <span className="text-[10px] font-black tracking-[0.4em] text-slate-400 uppercase">Direct Access</span>
                </div>
                
-               <div className="grid gap-8">
-                  <div className="glass-card p-6 flex items-center justify-between group cursor-pointer hover:bg-white/2 transition-all">
-                     <div className="space-y-2">
-                        <span className="text-[8px] font-black text-zinc-600 tracking-[0.4em] uppercase">EMAIL_UPLINK</span>
-                        <div className="text-sm font-black tracking-widest text-white italic group-hover:text-[var(--noir-primary)] transition-colors uppercase">SYSTEM@DRIPLET.COM</div>
+               <div className="grid gap-6">
+                  <div className="p-8 rounded-2xl border border-slate-200 flex items-center justify-between group cursor-pointer hover:border-indigo-700 transition-all bg-white shadow-sm">
+                     <div className="flex items-center gap-6">
+                        <div className="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center text-slate-900 group-hover:bg-indigo-700 group-hover:text-white transition-all">
+                           <Mail size={20} />
+                        </div>
+                        <div>
+                           <p className="text-[10px] font-black text-slate-400 tracking-widest uppercase mb-1">Email Support</p>
+                           <p className="text-lg font-bold text-slate-900">hello@dripletwears.com</p>
+                        </div>
                      </div>
-                     <ArrowRight size={16} className="text-zinc-800 group-hover:text-[var(--noir-primary)] group-hover:translate-x-2 transition-all" />
+                     <ArrowRight size={20} className="text-slate-300 group-hover:text-indigo-700 group-hover:translate-x-2 transition-all" />
                   </div>
-                  <div className="glass-card p-6 flex items-center justify-between group cursor-pointer hover:bg-white/2 transition-all">
-                     <div className="space-y-2">
-                        <span className="text-[8px] font-black text-zinc-600 tracking-[0.4em] uppercase">VOICE_TERMINAL</span>
-                        <div className="text-sm font-black tracking-widest text-white italic group-hover:text-[var(--noir-secondary)] transition-colors uppercase">+1 800 DRIP FLOW</div>
+                  
+                  <div className="p-8 rounded-2xl border border-slate-200 flex items-center justify-between group cursor-pointer hover:border-indigo-700 transition-all bg-white shadow-sm">
+                     <div className="flex items-center gap-6">
+                        <div className="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center text-slate-900 group-hover:bg-indigo-700 group-hover:text-white transition-all">
+                           <Phone size={20} />
+                        </div>
+                        <div>
+                           <p className="text-[10px] font-black text-slate-400 tracking-widest uppercase mb-1">Call Center</p>
+                           <p className="text-lg font-bold text-slate-900">+91 (800) 123-4567</p>
+                        </div>
                      </div>
-                     <ArrowRight size={16} className="text-zinc-800 group-hover:text-[var(--noir-secondary)] group-hover:translate-x-2 transition-all" />
+                     <ArrowRight size={20} className="text-slate-300 group-hover:text-indigo-700 group-hover:translate-x-2 transition-all" />
                   </div>
-               </div>
-            </div>
-            
-            <div className="pt-12 border-t border-zinc-900">
-               <span className="text-[9px] font-black text-zinc-600 tracking-[0.5em] uppercase mb-8 block font-black">SYNDICATE_HANDLES</span>
-               <div className="flex flex-wrap gap-10">
-                  {['INSTAGRAM', 'TWITTER', 'TIKTOK', 'DISCORD'].map(p => (
-                    <a key={p} href="#" className="text-[9px] font-black tracking-[0.3em] text-zinc-400 hover:text-[var(--noir-primary)] transition-all italic underline decoration-zinc-800 underline-offset-4 hover:decoration-[var(--noir-primary)]">{p}</a>
-                  ))}
                </div>
             </div>
           </div>
 
-          {/* Contact Form - Industrial Data Entry */}
-          <div className="glass-card p-12 md:p-24 relative overflow-hidden group">
+          {/* Contact Form */}
+          <div className="p-8 md:p-16 rounded-[2.5rem] bg-slate-900 text-white relative shadow-2xl shadow-slate-300">
             <AnimatePresence mode="wait">
               {isSubmitted ? (
                 <motion.div 
-                  key="success"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  className="h-full flex flex-col items-center justify-center text-center py-20"
+                   key="success"
+                   initial={{ opacity: 0, scale: 0.95 }}
+                   animate={{ opacity: 1, scale: 1 }}
+                   exit={{ opacity: 0, scale: 0.95 }}
+                   className="h-full flex flex-col items-center justify-center text-center py-20"
                 >
-                  <div className="w-24 h-24 bg-[var(--noir-primary)] text-black rounded-full flex items-center justify-center mb-10 shadow-2xl shadow-[var(--noir-primary)]/20">
-                    <Send size={40} className="animate-pulse" />
+                  <div className="w-20 h-20 bg-indigo-700 rounded-full flex items-center justify-center mb-8 shadow-xl shadow-indigo-600/20">
+                    <CheckCircle2 size={32} />
                   </div>
-                  <h3 className="text-5xl font-black uppercase tracking-tighter mb-6 italic leading-none">Flow Established.</h3>
-                  <p className="text-[10px] text-zinc-500 font-bold tracking-[0.3em] uppercase max-w-xs leading-loose italic">
-                    YOUR_TRANSMISSION_HAS_BEEN_SUCCESSFULLY_INTERCEPTED. DATA_PROCESSING_IN_PROGRESS. EXPECT_RESPONSE_WITHIN_24_LOG_CYCLES.
+                  <h3 className="text-4xl font-black tracking-tight mb-4">Message Sent.</h3>
+                  <p className="text-lg font-medium text-slate-400 max-w-xs leading-relaxed">
+                    We've received your inquiry and will be in touch shortly. Have a great day!
                   </p>
                 </motion.div>
               ) : (
                 <motion.form 
                   key="form"
                   onSubmit={handleSubmit}
-                  className="space-y-12"
+                  className="space-y-10 relative z-10"
                 >
-                  <div className="space-y-4">
-                    <label className="text-[9px] font-black tracking-[0.5em] uppercase text-zinc-500 flex items-center gap-3">
-                        <div className="w-1 h-1 bg-zinc-700"></div> IDENTITY_TAG
-                    </label>
-                    <input 
-                      required
-                      type="text" 
-                      className="w-full bg-[var(--noir-bg)] border border-zinc-900 py-6 px-8 text-[11px] font-black tracking-[0.3em] uppercase text-white focus:outline-none focus:border-[var(--noir-primary)] transition-all rounded-sm placeholder:text-zinc-800"
-                      placeholder="ENTER_OPERATOR_NAME"
-                    />
+                  <div>
+                     <h2 className="text-3xl font-black tracking-tight mb-2">Send a Message</h2>
+                     <p className="text-slate-400 font-medium">Responses usually arrive in under 24 hours.</p>
                   </div>
-                  <div className="space-y-4">
-                    <label className="text-[9px] font-black tracking-[0.5em] uppercase text-zinc-500 flex items-center gap-3">
-                        <div className="w-1 h-1 bg-zinc-700"></div> COMMS_CHANNEL
-                    </label>
-                    <input 
-                      required
-                      type="email" 
-                      className="w-full bg-[var(--noir-bg)] border border-zinc-900 py-6 px-8 text-[11px] font-black tracking-[0.3em] uppercase text-white focus:outline-none focus:border-[var(--noir-secondary)] transition-all rounded-sm placeholder:text-zinc-800"
-                      placeholder="ENTER_ENCRYPTED_EMAIL"
-                    />
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div className="space-y-4">
+                      <label className="text-[10px] font-black tracking-widest uppercase text-slate-500 px-2">Your Name</label>
+                      <input 
+                        required
+                        type="text" 
+                        className="w-full bg-slate-800 border border-slate-700 py-5 px-8 rounded-2xl text-sm font-bold tracking-widest text-white focus:outline-none focus:ring-4 focus:ring-indigo-600/20 transition-all placeholder:text-slate-600"
+                        placeholder="John Doe"
+                      />
+                    </div>
+                    <div className="space-y-4">
+                      <label className="text-[10px] font-black tracking-widest uppercase text-slate-500 px-2">Email Address</label>
+                      <input 
+                        required
+                        type="email" 
+                        className="w-full bg-slate-800 border border-slate-700 py-5 px-8 rounded-2xl text-sm font-bold tracking-widest text-white focus:outline-none focus:ring-4 focus:ring-indigo-600/20 transition-all placeholder:text-slate-600"
+                        placeholder="john@example.com"
+                      />
+                    </div>
                   </div>
+
                   <div className="space-y-4">
-                    <label className="text-[9px] font-black tracking-[0.5em] uppercase text-zinc-500 flex items-center gap-3">
-                        <div className="w-1 h-1 bg-zinc-700"></div> DATA_PAYLOAD
-                    </label>
+                    <label className="text-[10px] font-black tracking-widest uppercase text-slate-500 px-2">Your Message</label>
                     <textarea 
                       required
                       rows={6}
-                      className="w-full bg-[var(--noir-bg)] border border-zinc-900 py-6 px-8 text-[11px] font-black tracking-[0.3em] uppercase text-white focus:outline-none focus:border-[var(--noir-primary)] transition-all rounded-sm placeholder:text-zinc-800 resize-none"
-                      placeholder="MESSAGE_CONTENT_ENCRYPTION_START..."
+                      className="w-full bg-slate-800 border border-slate-700 py-5 px-8 rounded-2xl text-sm font-bold tracking-widest text-white focus:outline-none focus:ring-4 focus:ring-indigo-600/20 transition-all placeholder:text-slate-600 resize-none"
+                      placeholder="Tell us what's on your mind..."
                     ></textarea>
                   </div>
-                  <div className="pt-8 relative">
-                     <button type="submit" className="btn-primary w-full justify-center group overflow-hidden relative py-6">
-                        <span className="relative z-10 group-hover:scale-110 transition-transform block">ESTABLISH_UPLINK</span>
-                        <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+
+                  <div className="pt-4">
+                     <button type="submit" className="w-full bg-white text-slate-900 py-6 rounded-2xl font-black text-sm tracking-widest uppercase hover:bg-indigo-700 hover:text-white transition-all shadow-xl flex items-center justify-center gap-4 group">
+                        Send Message <Send size={20} className="group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform" />
                      </button>
                   </div>
                 </motion.form>
               )}
             </AnimatePresence>
             
-            {/* Ambient Background Text */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[15vw] font-black text-white/1 uppercase italic tracking-tighter -z-0 select-none group-hover:text-white/2 transition-all">COMMS</div>
+            {/* Ambient Background Watermark */}
+            <div className="absolute -bottom-10 -right-10 text-[20vw] font-black text-white select-none pointer-events-none opacity-[0.03] tracking-tighter uppercase leading-none">
+               HI
+            </div>
           </div>
         </div>
       </div>

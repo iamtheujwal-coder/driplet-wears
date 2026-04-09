@@ -2,7 +2,8 @@
   "name": "driplet",
   "private": true,
   "version": "1.0.0",
-  "description": "Driplet Syndicate - High-Performance Urban Streetwear Systems",
+  "author": "iamtheujwal-coder",
+  "description": "Driplet Syndicate - High-Performance Streetwear Systems",
   "type": "module",
   "scripts": {
     "dev": "vite",

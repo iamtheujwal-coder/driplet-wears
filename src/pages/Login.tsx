@@ -1,156 +1,176 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Lock, User, Github, ArrowRight, Zap, Shield, Fingerprint } from 'lucide-react';
+import { Mail, Lock, User, Github, ArrowRight, Shield, Fingerprint, Sparkles, Star, Globe } from 'lucide-react';
 
 const Login = () => {
     const [isLogin, setIsLogin] = useState(true);
 
-    const rewards = [
-        { icon: <Zap size={18} />, title: "EARLY_ACCESS_NODES", desc: "24H_HEADSTART_ON_SEASONAL_DROPS" },
-        { icon: <Shield size={18} />, title: "STYLE_ANALYTICS_V.01", desc: "PERSONALIZED_CURATION_ALGORITHMS" },
-        { icon: <Fingerprint size={18} />, title: "SYNDICATE_REWARDS", desc: "EXCLUSIVE_LOG_COLLECTIBLES_&_ASSETS" }
+    const benefits = [
+        { icon: <Star size={20} />, title: "Premium Access", desc: "Priority entry to our limited edition seasonal drops" },
+        { icon: <Shield size={20} />, title: "Concierge Service", desc: "Dedicated support and personalized style consultations" },
+        { icon: <Globe size={20} />, title: "Global Membership", desc: "Exclusive invitations to international brand events" }
     ];
 
     return (
-        <div className="min-h-screen bg-[var(--noir-bg)] pt-32 pb-24 flex items-center justify-center">
-            <div className="container max-w-6xl">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+        <div className="min-h-screen bg-white pt-48 pb-32 flex items-center justify-center relative overflow-hidden">
+            {/* BACKGROUND DECORATIVE ELEMENT */}
+            <motion.div 
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 0.02, scale: 1 }}
+                transition={{ duration: 3 }}
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[45vw] font-black text-slate-900 select-none pointer-events-none uppercase -z-0 tracking-tighter"
+            >
+                CURATE
+            </motion.div>
+
+            <div className="container-wide relative z-10 px-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
                     
-                    {/* Left Side - Brand Narrative - Industrial Protocol */}
+                    {/* Left Side - Brand Narrative */}
                     <motion.div 
                         initial={{ opacity: 0, x: -50 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8 }}
-                        className="hidden lg:block space-y-16"
+                        transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
+                        className="hidden lg:block space-y-20 pt-10"
                     >
                         <div className="space-y-8">
-                            <span className="text-[var(--noir-secondary)] font-black tracking-[0.5em] text-[10px] uppercase flex items-center gap-3">
-                                <div className="w-1.5 h-1.5 bg-[var(--noir-secondary)] animate-pulse"></div> UPLINK_REQUIRED // SECURITY_INIT
-                            </span>
-                            <h1 className="text-7xl font-black tracking-tighter uppercase leading-[0.8] italic">
-                                JOIN THE <br /> 
-                                <span className="text-transparent stroke-noir">SYNDICATE.</span>
+                            <div className="flex items-center gap-4">
+                                <span className="text-[10px] font-black tracking-[0.5em] text-indigo-700 uppercase">Driplet / Member Access</span>
+                                <div className="h-[1px] w-24 bg-slate-100"></div>
+                            </div>
+                            <h1 className="h1 tracking-ultra-tight">
+                                Elevate Your <br /> 
+                                <span className="text-indigo-700">Experience.</span>
                             </h1>
-                            <p className="text-[10px] text-zinc-500 font-bold tracking-[0.3em] uppercase max-w-md leading-loose italic">
-                                AUTHENTICATE_TO_ACCESS_ENCRYPTED_DROPS, STYLE_ANALYTICS, AND_V.01_COMMUNITY_PROTOCOLS.
+                            <p className="text-xl text-slate-500 font-medium max-w-md leading-relaxed pt-4">
+                                Join our exclusive community to unlock curated collections, personalized style insights, and premium membership rewards.
                             </p>
                         </div>
 
-                        <div className="space-y-10">
-                            {rewards.map((item, i) => (
+                        <div className="space-y-12">
+                            {benefits.map((item, i) => (
                                 <motion.div 
                                     key={i} 
                                     initial={{ opacity: 0, x: -20 }}
                                     animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: 0.3 + (i * 0.1) }}
-                                    className="flex gap-8 group"
+                                    transition={{ delay: 0.4 + (i * 0.1), duration: 0.8 }}
+                                    className="flex gap-8 group items-center"
                                 >
-                                    <div className="text-[var(--noir-primary)] mt-1 group-hover:scale-125 transition-transform duration-500">
+                                    <div className="w-16 h-16 rounded-[1.5rem] bg-slate-50 text-slate-400 group-hover:text-indigo-700 group-hover:bg- param($m) $m.Value -replace 'blue-', 'indigo-'  transition-all duration-500 flex items-center justify-center border border-slate-100 shadow-sm">
                                         {item.icon}
                                     </div>
-                                    <div className="space-y-2 border-l border-zinc-900 pl-6 group-hover:border-[var(--noir-primary)] transition-colors">
-                                        <h3 className="text-[10px] font-black tracking-[0.4em] uppercase text-white group-hover:text-[var(--noir-primary)] transition-colors italic">{item.title}</h3>
-                                        <p className="text-[8px] text-zinc-600 font-bold tracking-widest uppercase italic">{item.desc}</p>
+                                    <div className="space-y-1 flex-1">
+                                        <h3 className="text-sm font-black tracking-widest uppercase text-slate-900 leading-none mb-1 group-hover:text-indigo-700 transition-colors">{item.title}</h3>
+                                        <p className="text-sm text-slate-400 font-medium">{item.desc}</p>
                                     </div>
                                 </motion.div>
                             ))}
                         </div>
                     </motion.div>
 
-                    {/* Right Side - Auth Card - Glassmorphic Terminal */}
+                    {/* Right Side - Auth Card */}
                     <motion.div 
-                        initial={{ opacity: 0, scale: 0.98 }}
+                        initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="glass-card p-12 md:p-20 relative overflow-hidden group border-t-2 border-zinc-900 hover:border-[var(--noir-primary)] transition-all duration-700"
+                        transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
+                        className="bg-white p-12 md:p-20 rounded-[4rem] shadow-premium border border-slate-50 relative overflow-hidden group"
                     >
-                        {/* Mode Toggle - Industrial Interface */}
+                        {/* Mode Toggle */}
                         <div className="flex gap-12 mb-16 relative">
                             <button 
                                 onClick={() => setIsLogin(true)}
-                                className={`text-[10px] font-black tracking-[0.5em] uppercase transition-all relative z-10 ${isLogin ? 'text-white' : 'text-zinc-600 hover:text-zinc-400'}`}
+                                className={`text-[10px] font-black tracking-[0.4em] uppercase transition-all pb-4 relative z-10 ${isLogin ? 'text-slate-900' : 'text-slate-300 hover:text-slate-500'}`}
                             >
-                                LOGIN
-                                {isLogin && <motion.div layoutId="underline" className="absolute -bottom-4 left-0 w-full h-1 bg-[var(--noir-primary)] shadow-[0_0_15px_rgba(var(--noir-primary-rgb),0.5)]" />}
+                                SIGN IN
+                                {isLogin && <motion.div layoutId="authUnderline" className="absolute bottom-0 left-0 w-full h-[2px] bg-indigo-700" />}
                             </button>
                             <button 
                                 onClick={() => setIsLogin(false)}
-                                className={`text-[10px] font-black tracking-[0.5em] uppercase transition-all relative z-10 ${!isLogin ? 'text-white' : 'text-zinc-600 hover:text-zinc-400'}`}
+                                className={`text-[10px] font-black tracking-[0.4em] uppercase transition-all pb-4 relative z-10 ${!isLogin ? 'text-slate-900' : 'text-slate-300 hover:text-slate-500'}`}
                             >
-                                INITIATE
-                                {!isLogin && <motion.div layoutId="underline" className="absolute -bottom-4 left-0 w-full h-1 bg-[var(--noir-secondary)] shadow-[0_0_15px_rgba(var(--noir-secondary-rgb),0.5)]" />}
+                                REGISTER
+                                {!isLogin && <motion.div layoutId="authUnderline" className="absolute bottom-0 left-0 w-full h-[2px] bg-indigo-700" />}
                             </button>
-                            <div className="absolute -bottom-4 left-0 w-full h-[1px] bg-zinc-900"></div>
                         </div>
 
                         <AnimatePresence mode="wait">
                             <motion.form 
                                 key={isLogin ? 'login' : 'signup'}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -20 }}
+                                initial={{ opacity: 0, scale: 0.98 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.98 }}
+                                transition={{ duration: 0.5 }}
                                 className="space-y-10 relative z-10"
+                                onSubmit={(e) => e.preventDefault()}
                             >
                                 {!isLogin && (
-                                    <div className="space-y-3">
-                                        <label className="text-[9px] font-black tracking-[0.5em] uppercase text-zinc-500 flex items-center gap-3">
-                                            <div className="w-1 h-1 bg-zinc-800"></div> CODENAME
+                                    <div className="space-y-3 group">
+                                        <label className="text-[10px] font-black tracking-widest uppercase text-slate-400 group-focus-within:text-indigo-700 transition-colors">
+                                            Full Name
                                         </label>
                                         <div className="relative">
-                                            <User className="absolute left-6 top-1/2 -translate-y-1/2 text-zinc-800 group-focus-within:text-[var(--noir-primary)] transition-colors" size={14} />
-                                            <input required type="text" className="w-full bg-[var(--noir-bg)] border border-zinc-900 py-5 pl-14 pr-8 text-[11px] font-black tracking-[0.3em] uppercase text-white focus:outline-none focus:border-[var(--noir-primary)] transition-all rounded-sm placeholder:text-zinc-900" placeholder="ENTER_IDENTITY" />
+                                            <User className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-indigo-700 transition-colors" size={20} />
+                                            <input required type="text" className="w-full bg-slate-50 border border-slate-50 py-5 pl-16 pr-8 rounded-2xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/10 focus:bg-white focus:border-indigo-700/20 transition-all placeholder:text-slate-300" placeholder="Curator Shadow" />
                                         </div>
                                     </div>
                                 )}
 
-                                <div className="space-y-3">
-                                    <label className="text-[9px] font-black tracking-[0.5em] uppercase text-zinc-500 flex items-center gap-3">
-                                        <div className="w-1 h-1 bg-zinc-800"></div> OPERATOR_ID
+                                <div className="space-y-3 group">
+                                    <label className="text-[10px] font-black tracking-widest uppercase text-slate-400 group-focus-within:text-indigo-700 transition-colors">
+                                        Email Address
                                     </label>
                                     <div className="relative">
-                                        <Mail className="absolute left-6 top-1/2 -translate-y-1/2 text-zinc-800 group-focus-within:text-[var(--noir-secondary)] transition-colors" size={14} />
-                                        <input required type="email" className="w-full bg-[var(--noir-bg)] border border-zinc-900 py-5 pl-14 pr-8 text-[11px] font-black tracking-[0.3em] uppercase text-white focus:outline-none focus:border-[var(--noir-secondary)] transition-all rounded-sm placeholder:text-zinc-900" placeholder="ENTER_UPLINK_EMAIL" />
+                                        <Mail className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-indigo-700 transition-colors" size={20} />
+                                        <input required type="email" className="w-full bg-slate-50 border border-slate-50 py-5 pl-16 pr-8 rounded-2xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/10 focus:bg-white focus:border-indigo-700/20 transition-all placeholder:text-slate-300" placeholder="email@example.com" />
                                     </div>
                                 </div>
 
-                                <div className="space-y-3">
-                                    <label className="text-[9px] font-black tracking-[0.5em] uppercase text-zinc-500 flex items-center gap-3">
-                                        <div className="w-1 h-1 bg-zinc-800"></div> ACCESS_KEY
-                                    </label>
+                                <div className="space-y-3 group">
+                                    <div className="flex justify-between items-center">
+                                       <label className="text-[10px] font-black tracking-widest uppercase text-slate-400 group-focus-within:text-indigo-700 transition-colors">
+                                           Password
+                                       </label>
+                                       {isLogin && (
+                                          <button type="button" className="text-[8px] font-black tracking-widest uppercase text-slate-300 hover:text-indigo-700 transition-colors">Forgot Security Key?</button>
+                                       )}
+                                    </div>
                                     <div className="relative">
-                                        <Lock className="absolute left-6 top-1/2 -translate-y-1/2 text-zinc-800 group-focus-within:text-[var(--noir-primary)] transition-colors" size={14} />
-                                        <input required type="password" className="w-full bg-[var(--noir-bg)] border border-zinc-900 py-5 pl-14 pr-8 text-[11px] font-black tracking-[0.3em] uppercase text-white focus:outline-none focus:border-[var(--noir-primary)] transition-all rounded-sm placeholder:text-zinc-900" placeholder="ENTER_ENCRYPTED_KEY" />
+                                        <Lock className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-indigo-700 transition-colors" size={20} />
+                                        <input required type="password" className="w-full bg-slate-50 border border-slate-50 py-5 pl-16 pr-8 rounded-2xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/10 focus:bg-white focus:border-indigo-700/20 transition-all placeholder:text-slate-300" placeholder="••••••••" />
                                     </div>
                                 </div>
 
-                                <div className="pt-6">
-                                    <button className="btn-primary w-full justify-center group py-6 relative overflow-hidden">
-                                        <span className="relative z-10 flex items-center gap-4 group-hover:scale-105 transition-transform">
-                                            {isLogin ? 'ESTABLISH_CONNECTION' : 'INITIATE_UPLINK'}
-                                            <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform duration-500" />
-                                        </span>
-                                        <div className="absolute inset-0 bg-white/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                                <div className="pt-8">
+                                    <button className="btn-primary w-full py-6 text-xl flex items-center justify-center gap-4 shadow-xl shadow-indigo-600/20 active:scale-[0.98] transition-all group">
+                                        {isLogin ? 'Sign In Now' : 'Join Membership'}
+                                        <ArrowRight size={22} className="group-hover:translate-x-2 transition-transform" />
                                     </button>
                                 </div>
 
-                                <div className="flex items-center gap-6 py-6">
-                                    <div className="flex-1 h-[1px] bg-zinc-900"></div>
-                                    <span className="text-[8px] font-black tracking-[0.5em] text-zinc-800 uppercase italic">SOCIAL_UPLINK</span>
-                                    <div className="flex-1 h-[1px] bg-zinc-900"></div>
+                                <div className="flex items-center gap-8 py-4">
+                                    <div className="flex-1 h-[1px] bg-slate-100"></div>
+                                    <span className="text-[9px] font-black tracking-[0.3em] text-slate-300 uppercase">Social Authentication</span>
+                                    <div className="flex-1 h-[1px] bg-slate-100"></div>
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-6">
-                                    <button type="button" className="btn-secondary flex items-center justify-center gap-4 py-4 text-[9px] group hover:bg-[var(--noir-primary)] hover:text-black hover:border-transparent transition-all">
-                                        <Github size={14} className="group-hover:rotate-12 transition-transform" /> <span className="tracking-[0.3em] mt-0.5">GITHUB</span>
+                                    <button type="button" className="flex items-center justify-center gap-3 py-4 bg-white border border-slate-100 rounded-2xl text-[10px] font-black tracking-widest uppercase hover:bg-slate-50 hover:border-slate-200 transition-all group">
+                                        <Github size={18} className="group-hover:rotate-12 transition-transform text-slate-900" /> Github
                                     </button>
-                                    <button type="button" className="btn-secondary flex items-center justify-center gap-4 py-4 text-[9px] group hover:bg-[var(--noir-secondary)] hover:text-black hover:border-transparent transition-all">
-                                        <Zap size={14} className="group-hover:scale-125 animate-pulse" /> <span className="tracking-[0.3em] mt-0.5">GOOGLE</span>
+                                    <button type="button" className="flex items-center justify-center gap-3 py-4 bg-white border border-slate-100 rounded-2xl text-[10px] font-black tracking-widest uppercase hover:bg-slate-50 hover:border-slate-200 transition-all group">
+                                        <div className="w-4 h-4 bg-indigo-700 rounded-full flex items-center justify-center text-[10px] text-white font-black group-hover:scale-125 transition-transform">G</div> Google
                                     </button>
                                 </div>
                             </motion.form>
                         </AnimatePresence>
                         
-                        {/* Ambient Background Text */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[20vw] font-black text-white/1 uppercase italic tracking-tighter -z-0 select-none pointer-events-none group-hover:text-white/2 transition-all duration-1000">AUTH</div>
+                        <div className="mt-16 flex items-center justify-center gap-6 opacity-30 grayscale pointer-events-none">
+                            <Shield size={18} />
+                            <div className="h-[1px] w-24 bg-slate-200"></div>
+                            <Sparkles size={18} className="text-indigo-700 grayscale-0 opacity-100" />
+                            <div className="h-[1px] w-24 bg-slate-200"></div>
+                            <Fingerprint size={18} />
+                        </div>
                     </motion.div>
                 </div>
             </div>

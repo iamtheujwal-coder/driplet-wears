@@ -8,6 +8,7 @@ export interface OrderItem {
   price: number;
   quantity: number;
   image: string;
+  size?: string;
 }
 
 export interface ShippingDetails {
@@ -15,7 +16,8 @@ export interface ShippingDetails {
   email: string;
   address: string;
   city: string;
-  zip: string;
+  state: string;
+  pinCode: string;
 }
 
 export interface Order {
@@ -36,17 +38,12 @@ interface OrderContextType {
 const OrderContext = createContext<OrderContextType | undefined>(undefined);
 
 export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [orders, setOrders] = useState<Order[]>([]);
-
-  // Load from LocalStorage
-  useEffect(() => {
+  const [orders, setOrders] = useState<Order[]>(() => {
     const savedOrders = localStorage.getItem('driplet_orders');
-    if (savedOrders) {
-      setOrders(JSON.parse(savedOrders));
-    }
-  }, []);
+    return savedOrders ? JSON.parse(savedOrders) : [];
+  });
 
-  // Save to LocalStorage
+  // Save to LocalStorage whenever orders change
   useEffect(() => {
     localStorage.setItem('driplet_orders', JSON.stringify(orders));
   }, [orders]);

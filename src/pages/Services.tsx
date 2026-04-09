@@ -1,166 +1,154 @@
 import { motion } from 'framer-motion';
-import { Truck, ShieldCheck, Zap, Headphones, ArrowRight, Activity, Terminal } from 'lucide-react';
+import { Truck, ShieldCheck, Sparkles, Headphones, ArrowRight, CheckCircle2, Globe, CreditCard } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Services = () => {
   const services = [
     {
       icon: <Truck size={28} />,
-      title: "GLOBAL_LOGISTICS",
-      label: "LOG_01",
+      title: "Expedited Shipping",
+      label: "Logistics",
       link: "/tracking",
-      desc: "Expedited shipping optimized for urban delivery. Real-time encrypted tracking from warehouse to door."
+      desc: "Fast, reliable delivery across the globe. Track your order in real-time from our warehouse to your doorstep."
     },
     {
       icon: <ShieldCheck size={28} />,
-      title: "ASSET_PROTECTION",
-      label: "LOG_02",
-      link: "/services",
-      desc: "A frictionless 30-day return flow. No questions asked for unworn pieces in original vacuum-sealed state."
+      title: "Easy Returns",
+      label: "Protection",
+      link: "/contact",
+      desc: "Stress-free 30-day returns. If it doesn't fit or you've changed your mind, we've got you covered."
     },
     {
-      icon: <Zap size={28} />,
-      title: "PRIORITY_DROPS",
-      label: "LOG_03",
+      icon: <Sparkles size={28} />,
+      title: "Exclusive Access",
+      label: "Membership",
       link: "/shop",
-      desc: "Early access protocols for Syndicate members. Bypass waitlists for limited architectural silhouettes."
+      desc: "Join our community for early access to new drops, limited edition releases, and special member-only events."
     },
     {
       icon: <Headphones size={28} />,
-      title: "SYSTEM_CONCIERGE",
-      label: "LOG_04",
+      title: "24/7 Support",
+      label: "Concierge",
       link: "/contact",
-      desc: "24/7 technical assistance for styling, sizing, and order status updates via encrypted channels."
+      desc: "Our dedicated support team is available around the clock to help with sizing, styling, and order inquiries."
     }
   ];
 
   return (
-    <div className="min-h-screen bg-[var(--noir-bg)] pt-32 pb-24">
-      <div className="container">
-        {/* Header Section - Terminal Editorial */}
-        <div className="relative mb-32 overflow-hidden py-10">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1 }}
-          >
-            <span className="text-[var(--noir-secondary)] font-bold tracking-[0.5em] text-[10px] mb-6 block uppercase flex items-center gap-3">
-               <div className="w-1.5 h-1.5 bg-[var(--noir-secondary)]"></div> OPERATIONAL_PROTOCOLS
-            </span>
-            <h1 className="text-7xl md:text-9xl font-black tracking-tighter uppercase leading-none italic text-transparent stroke-noir">
-               SYSTEM: <span className="text-[var(--noir-on-surface)] not-italic underline decoration-[var(--noir-primary)] decoration-4 underline-offset-8">SUPPORT.</span>
-            </h1>
-          </motion.div>
-          
-          <div className="absolute right-0 bottom-0 text-[10px] font-black uppercase tracking-[0.4em] opacity-10 hidden lg:block">
-            STREETWEAR_OPERATIONS_V.01 // SYSTEM_V.01
-          </div>
+    <div className="min-h-screen bg-white pt-32 pb-32">
+      <div className="container px-6">
+        {/* Services Header */}
+        <div className="mb-24 border-b border-slate-100 pb-16">
+           <motion.div
+             initial={{ opacity: 0, y: 30 }}
+             animate={{ opacity: 1, y: 0 }}
+             transition={{ duration: 0.8 }}
+             className="max-w-2xl"
+           >
+             <div className="flex items-center gap-4 mb-6">
+                <span className="text-[10px] font-black tracking-[0.4em] text-indigo-700 uppercase">Our Services</span>
+             </div>
+             <h1 className="text-6xl md:text-8xl font-black tracking-tighter text-slate-900 leading-[0.9]">
+               Seamless <br /><span className="text-indigo-700 italic">Experience.</span>
+             </h1>
+             <p className="mt-8 text-lg font-medium text-slate-500 leading-relaxed">
+                We're committed to providing the best shopping experience, from discovery to delivery.
+             </p>
+           </motion.div>
         </div>
 
-        {/* Services Grid - Technical Layout */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-48">
+        {/* Services Grid */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-48">
           {services.map((service, i) => (
             <Link 
               to={service.link}
               key={i}
-              className="glass-card p-12 group hover:translate-y--2 transition-all duration-500 relative overflow-hidden block"
+              className="group p-12 bg-slate-50 border border-slate-100 rounded-[2.5rem] hover:bg-white hover:border- param($m) $m.Value -replace 'blue-', 'indigo-'  hover:shadow-2xl hover:shadow- param($m) $m.Value -replace 'blue-', 'indigo-'  transition-all duration-500 relative overflow-hidden block"
             >
               <div className="relative z-10">
-                <div className="w-20 h-20 rounded-sm bg-[var(--noir-surface)] border border-[var(--glass-border)] flex items-center justify-center text-[var(--noir-primary)] mb-10 transition-all duration-500 group-hover:scale-110 group-hover:bg-[var(--noir-primary)] group-hover:text-white group-hover:rotate-6">
+                <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-slate-900 shadow-sm border border-slate-100 mb-10 group-hover:bg-indigo-700 group-hover:text-white group-hover:scale-110 transition-all duration-500">
                   {service.icon}
                 </div>
-                <div className="space-y-6">
-                  <div className="flex items-center gap-4">
-                    <span className="text-[9px] font-black tracking-[0.3em] text-[var(--noir-secondary)] uppercase">{service.label}</span>
-                    <div className="h-[1px] w-12 bg-zinc-800"></div>
-                  </div>
-                  <h3 className="text-3xl font-black tracking-tighter uppercase italic group-hover:text-[var(--noir-on-surface)] transition-all">
-                    {service.title}.
+                <div className="space-y-4">
+                  <span className="text-[10px] font-black tracking-[0.3em] text-indigo-700 uppercase">{service.label}</span>
+                  <h3 className="text-3xl font-black tracking-tight text-slate-900">
+                    {service.title}
                   </h3>
-                  <p className="text-[10px] text-zinc-500 font-bold tracking-[0.2em] uppercase leading-loose opacity-70 group-hover:opacity-100 transition-all italic max-w-sm">
+                  <p className="text-slate-500 font-medium leading-relaxed max-w-sm">
                     {service.desc}
                   </p>
                 </div>
               </div>
               
-              {/* Decorative Background Text */}
-              <div className="absolute -right-8 -bottom-8 text-8xl font-black text-white/2 uppercase italic tracking-tighter -z-0 select-none group-hover:text-white/5 transition-all">
-                0{i+1}
+              <div className="absolute right-12 bottom-12 opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all">
+                  <ArrowRight size={24} className="text-indigo-700" />
               </div>
-              
-              <div className="absolute top-8 right-8 w-2 h-2 rounded-full bg-zinc-900 group-hover:bg-[var(--noir-primary)] transition-all animate-pulse"></div>
             </Link>
           ))}
         </section>
 
 
-        {/* Support & Verification - Two Column */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
+        {/* Support & Verification Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
             {/* Support Callout */}
             <motion.section 
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="glass-card p-16 space-y-12 relative overflow-hidden group"
+              className="p-16 rounded-[3rem] bg-slate-900 text-white relative overflow-hidden group shadow-2xl shadow-slate-300"
             >
-              <div className="relative z-10 space-y-8">
-                 <div className="flex items-center gap-4">
-                    <Terminal size={18} className="text-[var(--noir-primary)]" />
-                    <span className="text-[9px] font-black tracking-[0.5em] text-zinc-500 uppercase">DIRECT_COMMAND_LINE</span>
+              <div className="relative z-10 space-y-10">
+                 <div className="w-12 h-12 bg-slate-800 rounded-xl flex items-center justify-center text-indigo-600">
+                    <Headphones size={24} />
                  </div>
-                 <h2 className="text-5xl font-black tracking-tighter uppercase mb-2 leading-none italic">Need <br /> <span className="text-[var(--noir-primary)] not-italic">Assistance?</span></h2>
-                 <p className="text-[10px] text-zinc-400 font-bold tracking-[0.3em] uppercase leading-relaxed max-w-md italic">
-                    OUR_SENSORS_ADVISE_CONNECTION_TO_THE_MAINFRAME. OPEN_A_SYSTEM_TICKET_FOR_IMMEDIATE_INTERVENTION.
+                 <h2 className="text-5xl font-black tracking-tight leading-none">Need <br /><span className="text-indigo-600 italic">Support?</span></h2>
+                 <p className="text-lg font-medium text-slate-400 max-w-md">
+                   Our customer experience team is ready to assist you with any questions about products or existing orders.
                  </p>
-                 <div className="pt-8">
-                    <button className="btn-primary group flex items-center gap-4 relative overflow-hidden">
-                        <span className="relative z-10">OPEN_TICKET // PROTOCOL</span>
-                        <ArrowRight size={20} className="relative z-10 group-hover:translate-x-2 transition-transform" />
-                        <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
-                    </button>
+                 <div className="pt-4">
+                    <Link to="/contact" className="inline-flex items-center gap-4 bg-white text-slate-900 px-10 py-5 rounded-2xl font-black text-sm tracking-widest uppercase hover:bg-indigo-700 hover:text-white transition-all shadow-xl">
+                        Contact Support <ArrowRight size={20} />
+                    </Link>
                  </div>
               </div>
-              
-              {/* Ambient Glow */}
-              <div className="absolute -right-20 -top-20 w-64 h-64 bg-[var(--noir-primary)]/5 blur-[100px] -z-10 group-hover:bg-[var(--noir-primary)]/10 transition-all duration-1000"></div>
+              <div className="absolute -bottom-10 -right-10 text-[20vw] font-black text-white select-none pointer-events-none opacity-[0.03] tracking-tighter uppercase leading-none">HELP</div>
             </motion.section>
 
-            {/* Verification Protocol */}
+            {/* Authenticity Section */}
             <motion.section 
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="glass-card p-16 space-y-12 bg-white/2"
+              className="p-16 rounded-[3rem] border border-slate-200 bg-white shadow-xl shadow-slate-100 flex flex-col justify-between"
             >
-              <div className="space-y-8">
-                 <div className="flex items-center gap-4">
-                    <Activity size={18} className="text-[var(--noir-secondary)]" />
-                    <span className="text-[9px] font-black tracking-[0.5em] text-zinc-500 uppercase">AUTHENTICITY_VERIFICATION</span>
+              <div className="space-y-10">
+                 <div className="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center text-slate-900 ring-1 ring-slate-100 shadow-sm">
+                    <CheckCircle2 size={24} />
                  </div>
-                 <h2 className="text-5xl font-black tracking-tighter uppercase mb-2 leading-none italic">System <br /> <span className="text-[var(--noir-secondary)] not-italic">Genuine.</span></h2>
-                 <p className="text-[10px] text-zinc-400 font-bold tracking-[0.3em] uppercase leading-relaxed max-w-md italic">
-                    EVERY_ASSET_SHIPS_WITH_AN_NFC_INTEGRATED_AUTHENTICATION_TAG. VERIFY_ORIGIN_AND_OWNERSHIP_VIA_THE_DRIPLET_MOBILE_NODE.
+                 <h2 className="text-5xl font-black tracking-tight text-slate-900 leading-none">Guaranteed <br /><span className="text-slate-300">Authentic.</span></h2>
+                 <p className="text-lg font-medium text-slate-500 max-w-md">
+                   Every item we ship includes a unique serial number and digital certificate to guarantee origin and quality.
                  </p>
                  
-                 <div className="pt-8 grid grid-cols-2 gap-8 border-t border-zinc-900">
+                 <div className="pt-8 grid grid-cols-2 gap-8 border-t border-slate-100">
                     <div className="space-y-2">
-                        <div className="text-lg font-black text-white italic">100%</div>
-                        <div className="text-[8px] font-black text-zinc-600 tracking-widest uppercase">REALWARE_RATING</div>
+                        <div className="text-3xl font-black text-slate-900 italic">100%</div>
+                        <div className="text-[10px] font-black text-slate-400 tracking-widest uppercase">Genuine Product</div>
                     </div>
                     <div className="space-y-2">
-                        <div className="text-lg font-black text-white italic">E2E</div>
-                        <div className="text-[8px] font-black text-zinc-600 tracking-widest uppercase">ENCRYPTED_ID</div>
+                        <div className="text-3xl font-black text-slate-900 italic">Secure</div>
+                        <div className="text-[10px] font-black text-slate-400 tracking-widest uppercase">Encryption</div>
                     </div>
                  </div>
               </div>
             </motion.section>
         </div>
 
-        {/* Global Network Protocol */}
-        <div className="mt-48 py-24 text-center border-t border-zinc-900">
-             <div className="flex justify-center gap-24 grayscale opacity-20 hover:opacity-100 hover:grayscale-0 transition-all duration-1000">
-                {['DHL_GLOBAL', 'FEDEX_PRIORITY', 'STRIPE_SECURE', 'BTC_NODE'].map(p => (
-                    <span key={p} className="text-[9px] font-black tracking-[0.6em] italic uppercase">{p}</span>
+        {/* Brand Partners */}
+        <div className="mt-48 pt-24 border-t border-slate-100">
+             <div className="flex flex-wrap justify-center gap-12 md:gap-32 grayscale opacity-30">
+                {['DHL Logistics', 'Stripe Payments', 'Mumbai Hub', 'Global SSL Secure'].map(p => (
+                    <span key={p} className="text-xs font-black tracking-[0.4em] uppercase">{p}</span>
                 ))}
              </div>
         </div>

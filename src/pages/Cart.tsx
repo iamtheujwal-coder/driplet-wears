@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShoppingBag, X, Minus, Plus, Shield } from 'lucide-react';
+import { ShoppingBag, X, Minus, Plus, ArrowRight, ShieldCheck, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
@@ -10,154 +10,168 @@ const Cart = () => {
     <div className="min-h-screen bg-white pt-48 pb-32">
       <div className="container-wide">
         
-        {/* CART_HEADER */}
-        <div className="mb-24 border-b border-black/5 pb-12">
-           <motion.div
-             initial={{ opacity: 0, y: 20 }}
-             animate={{ opacity: 1, y: 0 }}
-             transition={{ duration: 0.8 }}
-           >
-             <span className="mono font-bold text-[10px] tracking-[0.4em] text-stone-400 block mb-4 uppercase">DRP_BASKET_V1.0</span>
-             <h1 className="h1 lowercase">/ Your Basket [{cart.length}]</h1>
-           </motion.div>
+        {/* PAGE HEADER */}
+        <div className="mb-20 flex flex-col md:flex-row justify-between items-end gap-10">
+            <div className="space-y-6">
+               <span className="text-[10px] font-black tracking-[0.5em] text-indigo-700 uppercase">Driplet / Checkout Process</span>
+               <h1 className="h1 tracking-ultra-tight">Your Selection.</h1>
+               <p className="text-xl text-slate-500 font-medium">
+                 {cart.length === 0 ? 'Your shopping bag is currently empty.' : `You have curated ${cart.length} signature pieces in your bag.`}
+               </p>
+            </div>
+            {cart.length > 0 && (
+               <Link to="/shop" className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 hover:text-indigo-700 transition-colors flex items-center gap-2 pb-2 border-b border-slate-100">
+                  <ArrowRight size={14} className="rotate-180" /> CONTINUE CURATING
+               </Link>
+            )}
         </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-24 items-start">
-          {/* CART_CONTENT */}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-20 items-start">
+          {/* CART ITEMS */}
           <div className="xl:col-span-8">
             <AnimatePresence mode="popLayout">
               {cart.length > 0 ? (
-                <div className="space-y-12">
-                  {cart.map((item) => (
+                <div className="space-y-10">
+                  {cart.map((item, idx) => (
                     <motion.div 
-                      key={item.id}
+                      key={`${item.id}-${item.size}`}
+                      layout
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, x: -20 }}
-                      className="flex flex-col sm:flex-row gap-12 group pb-12 border-b border-black/5 last:border-0"
+                      transition={{ duration: 0.8, delay: idx * 0.05, ease: [0.23, 1, 0.32, 1] }}
+                      className="flex flex-col md:flex-row gap-10 relative group pb-10 border-b border-slate-50 last:border-0"
                     >
-                      <div className="w-full sm:w-48 aspect-[3/4] bg-stone-100 overflow-hidden relative grayscale group-hover:grayscale-0 transition-all duration-700">
+                      {/* Product Image */}
+                      <div className="w-full md:w-56 aspect-[3/4] bg-slate-50 rounded-[2.5rem] overflow-hidden flex-shrink-0 group cursor-pointer">
                         <img 
                           src={item.image} 
                           alt={item.name} 
-                          className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
+                          className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
                         />
                       </div>
                       
+                      {/* Product Info */}
                       <div className="flex-1 flex flex-col justify-between py-2">
-                        <div className="flex justify-between items-start">
-                          <div className="space-y-4">
-                            <span className="mono text-[9px] font-bold tracking-[0.2em] text-stone-300 block mb-2">REF_{item.id}</span>
-                            <h3 className="text-3xl font-black uppercase tracking-tighter italic leading-none">{item.name}</h3>
-                            <div className="flex gap-4 mono text-[10px] font-bold text-stone-400 uppercase">
-                               <span>/ {item.category}</span>
-                               <span>/ BLACK_CO</span>
-                               <span>/ SIZE_L</span>
-                            </div>
-                          </div>
-                          <button 
-                            onClick={() => removeFromCart(item.id)}
-                            className="bg-stone-50 p-3 rounded-full hover:bg-black hover:text-white transition-all transform hover:rotate-90"
-                          >
-                            <X size={18} />
-                          </button>
+                        <div className="space-y-6">
+                           <div className="flex justify-between items-start">
+                              <div className="space-y-3">
+                                <span className="text-[10px] font-black text-indigo-700 uppercase tracking-widest">{item.category}</span>
+                                <Link to={`/product/${item.id}`} className="block">
+                                   <h3 className="text-3xl font-black text-slate-900 hover:text-indigo-700 transition-colors tracking-tight">{item.name}</h3>
+                                </Link>
+                                <div className="flex items-center gap-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                   <span className="px-3 py-1 bg-slate-50 rounded-full border border-slate-100">Size: {item.size}</span>
+                                   <span className="px-3 py-1 bg-slate-50 rounded-full border border-slate-100">Unit: ₹{item.price}</span>
+                                </div>
+                              </div>
+                              <button 
+                                onClick={() => removeFromCart(item.id, item.size)}
+                                className="w-12 h-12 bg-slate-50 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-full flex items-center justify-center transition-all active:scale-90"
+                              >
+                                <X size={20} />
+                              </button>
+                           </div>
                         </div>
 
-                        <div className="flex justify-between items-end mt-12">
-                          <div className="flex items-center gap-8 border border-black/5 px-6 py-3 mono font-bold text-xs bg-stone-50">
+                        <div className="flex justify-between items-end mt-12 bg-slate-50/50 p-6 rounded-[2rem] border border-slate-50">
+                          {/* Quantity Stepper */}
+                          <div className="flex items-center bg-white rounded-2xl overflow-hidden border border-slate-100 p-1">
                             <button 
-                              onClick={() => updateQuantity(item.id, -1)}
-                              className="text-stone-300 hover:text-black transition-colors"
+                              onClick={() => updateQuantity(item.id, -1, item.size)}
+                              className="w-10 h-10 flex items-center justify-center hover:bg-slate-50 text-slate-400 hover:text-slate-900 transition-colors"
+                              disabled={item.quantity <= 1}
                             >
-                              <Minus size={14} />
+                              <Minus size={16} />
                             </button>
-                            <span className="w-8 text-center">{item.quantity}</span>
+                            <span className="w-10 text-center font-black text-slate-900 text-lg">{item.quantity}</span>
                             <button 
-                              onClick={() => updateQuantity(item.id, 1)}
-                              className="text-stone-300 hover:text-black transition-colors"
+                              onClick={() => updateQuantity(item.id, 1, item.size)}
+                              className="w-10 h-10 flex items-center justify-center hover:bg-slate-50 text-slate-400 hover:text-slate-900 transition-colors"
                             >
-                              <Plus size={14} />
+                              <Plus size={16} />
                             </button>
                           </div>
-                          <span className="mono text-2xl font-bold tracking-tighter">${(item.price * item.quantity).toFixed(2)}</span>
+                          
+                          <div className="text-right">
+                             <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Subtotal</p>
+                             <p className="text-3xl font-black text-slate-900 leading-none tracking-ultra-tight">₹{item.price * item.quantity}</p>
+                           </div>
                         </div>
                       </div>
                     </motion.div>
                   ))}
-
-                  {/* PROMO_MODULE_SUBHIT */}
-                  <div className="pt-8 flex flex-col sm:flex-row items-center gap-6">
-                    <input 
-                      type="text" 
-                      placeholder="ENTER_PROMO_CODE" 
-                      className="w-full sm:w-80 bg-stone-50 border border-black/5 px-8 py-5 mono text-[10px] font-bold focus:outline-none focus:border-stone-400 uppercase"
-                    />
-                    <button className="w-full sm:w-auto mono font-bold text-[10px] tracking-widest border-b-2 border-black pb-2 hover:opacity-50">
-                      APPLY_UNIT
-                    </button>
-                  </div>
                 </div>
               ) : (
-                <div className="py-48 flex flex-col items-center bg-stone-50 border border-black/5">
-                   <ShoppingBag size={32} className="text-stone-200 mb-8" />
-                   <h2 className="text-xl font-black tracking-tight uppercase text-stone-400 mb-4 italic">BASKET_EMPTY</h2>
-                   <p className="mono text-[10px] font-bold uppercase tracking-[0.3em] text-stone-300">SEARCHING_FOR_ASSETS</p>
-                   <Link to="/shop" className="mt-12 mono text-[10px] font-black tracking-[0.4em] uppercase border-b border-black pb-2">
-                     CONTINUE_SHOPPING
+                <div className="py-40 flex flex-col items-center justify-center text-center px-6">
+                   <div className="w-32 h-32 bg-slate-50 rounded-full flex items-center justify-center mb-10 text-slate-200">
+                      <ShoppingBag size={64} />
+                   </div>
+                   <h2 className="h2 tracking-ultra-tight mb-4">Your Bag is Empty.</h2>
+                   <p className="text-slate-500 font-medium mb-12 max-w-sm">Elevate your wardrobe with our latest engineered silhouettes and premium fabrics.</p>
+                   <Link to="/shop" className="btn-primary px-12 py-5 flex items-center gap-3">
+                      Start Curating
+                      <ArrowRight size={20} />
                    </Link>
                 </div>
               )}
             </AnimatePresence>
           </div>
 
-          {/* SUMMARY_SIDEBAR */}
+          {/* SUMMARY SIDEBAR */}
           <div className="xl:col-span-4">
-            <div className="bg-stone-50 border border-black/5 p-12 space-y-16 lg:sticky lg:top-48">
-                <div>
-                   <span className="mono text-[10px] font-bold tracking-[0.3em] text-stone-300 block mb-6 uppercase">SYSTEM_TOTALS</span>
-                   <h2 className="h2 italic leading-none">ORDER_LOG</h2>
+            <div className="bg-white p-10 rounded-[3rem] shadow-premium border border-slate-100 lg:sticky lg:top-48 space-y-10">
+                <div className="flex items-center justify-between">
+                   <h2 className="text-2xl font-black tracking-ultra-tight">Order Summary</h2>
+                   <Star size={20} className="text-indigo-700 animate-pulse" />
                 </div>
                 
-                <div className="space-y-8">
-                  <div className="flex justify-between items-center mono text-[10px] font-bold tracking-[0.1em] uppercase text-stone-500">
-                    <span>SUBTOTAL</span>
-                    <span className="text-black">${subtotal.toFixed(2)}</span>
-                  </div>
-                  <div className="flex justify-between items-center mono text-[10px] font-bold tracking-[0.1em] uppercase text-stone-500">
-                    <span>SHIPPING // LOG</span>
-                    <span className="text-black italic">FREE_FLOW</span>
-                  </div>
-                  <div className="flex justify-between items-center mono text-[10px] font-bold tracking-[0.1em] uppercase text-stone-500">
-                    <span>EST_TAX</span>
-                    <span className="text-black">INC_</span>
-                  </div>
-                  
-                  <div className="h-[1px] bg-black/5"></div>
-                  
-                  <div className="flex justify-between items-end">
-                    <span className="mono text-[11px] font-bold text-stone-400 uppercase pb-1">TOTAL_AMOUNT</span>
-                    <span className="text-5xl font-black tracking-tighter leading-none italic">${subtotal.toFixed(2)}</span>
-                  </div>
+                <div className="space-y-6">
+                   <div className="flex justify-between items-center">
+                     <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Subtotal</span>
+                     <span className="text-sm font-black text-slate-900">₹{subtotal}</span>
+                   </div>
+                   <div className="flex justify-between items-center">
+                     <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Premium Shipping</span>
+                     <span className={subtotal > 1999 ? 'text-indigo-700 text-[10px] font-black tracking-widest uppercase' : 'text-sm font-black text-slate-900'}>
+                       {subtotal > 1999 ? 'COMPLIMENTARY' : '₹149'}
+                     </span>
+                   </div>
+                   <div className="flex justify-between items-center">
+                     <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">EST. Duties & Tax</span>
+                     <span className="text-[10px] font-black text-slate-900 tracking-widest">INCLUDED</span>
+                   </div>
+                   
+                   <div className="h-px bg-slate-50 my-6"></div>
+                   
+                   <div className="flex justify-between items-end pb-4">
+                      <div className="space-y-1">
+                         <p className="text-[10px] font-black text-slate-900 uppercase tracking-widest">Total Amount</p>
+                         <p className="text-[8px] text-slate-400 font-bold uppercase tracking-widest">Secure Checkout Guaranteed</p>
+                      </div>
+                      <span className="text-5xl font-black text-slate-900 leading-none tracking-ultra-tight">₹{subtotal > 0 && subtotal < 1999 ? subtotal + 149 : subtotal}</span>
+                   </div>
                 </div>
 
-                <div className="space-y-8">
+                <div className="space-y-4">
                   <Link 
                     to="/checkout"
-                    className="w-full bg-black text-white py-6 mono font-bold text-[11px] tracking-widest text-center block hover:bg-stone-900 transition-colors"
+                    className={`btn-primary w-full py-5 text-xl flex items-center justify-center gap-3 shadow-xl shadow-indigo-600/20 active:scale-95 ${cart.length === 0 ? 'opacity-50 pointer-events-none' : ''}`}
                   >
-                    SECURE_CHECKOUT
+                    Checkout Now <ArrowRight size={22} />
                   </Link>
-                  <p className="mono text-[9px] text-stone-400 font-bold flex items-center justify-center gap-3 uppercase">
-                    <Shield size={14} className="text-stone-300" />
-                    SYSTEM_AUTHENTICATED_TRANSACTION
-                  </p>
+                  
+                  <Link to="/shop" className="btn-secondary w-full py-5 text-center flex items-center justify-center text-[10px] font-black uppercase tracking-[0.2em] rounded-2xl">
+                    Back to Collection
+                  </Link>
                 </div>
 
-                <div className="pt-12 border-t border-black/5 grayscale opacity-30 flex justify-between gap-4 mono text-[10px] font-black italic">
-                   <span>VISA</span>
-                   <span>MC</span>
-                   <span>AMEX</span>
-                   <span>APPLE_PAY</span>
+                <div className="flex items-center justify-center gap-4 p-6 bg-slate-50 rounded-[2rem]">
+                   <ShieldCheck size={24} className="text-indigo-700" />
+                   <div className="text-left">
+                      <p className="text-[10px] font-black text-slate-900 uppercase tracking-widest">Encrypted Checkout</p>
+                      <p className="text-[8px] text-slate-400 font-bold uppercase tracking-widest">SSL Enabled Payment</p>
+                   </div>
                 </div>
             </div>
           </div>
