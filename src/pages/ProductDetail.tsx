@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ChevronLeft, ShieldCheck, Truck, RotateCcw, Share2, Heart, Plus, Minus, Star, ShoppingBag, ArrowRight } from 'lucide-react';
+import { Star, ShoppingBag, Heart, Truck, RotateCcw, ShieldCheck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import productsData from '../data/products.json';
 
@@ -9,8 +8,8 @@ const ProductDetail = () => {
     const { id } = useParams();
     const navigate = useNavigate();
     const { addToCart } = useCart();
-    const [quantity, setQuantity] = useState(1);
-    const [selectedSize, setSelectedSize] = useState('L');
+    const [selectedSize, setSelectedSize] = useState('');
+    const [pincode, setPincode] = useState('');
 
     const product = useMemo(() => {
         return productsData.find(p => p.id.toString() === id);
@@ -19,181 +18,141 @@ const ProductDetail = () => {
     if (!product) {
         return (
             <div className="min-h-screen pt-48 flex items-center justify-center bg-white px-6">
-                <div className="text-center max-w-md">
-                    <div className="w-32 h-32 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-10 text-slate-200">
-                        <ShoppingBag size={64} />
-                    </div>
-                    <h1 className="h2 tracking-ultra-tight mb-4">Product Not Found.</h1>
-                    <p className="text-slate-500 font-medium mb-12">The item you are searching for may have been archived or removed from our collection.</p>
-                    <Link to="/shop" className="btn-primary w-full py-5 flex items-center justify-center gap-3">
-                       Return to Shop <ArrowRight size={20} />
-                    </Link>
+                <div className="text-center">
+                    <h1 className="text-2xl font-bold mb-4">Product Not Found</h1>
+                    <Link to="/shop" className="text-[#ff3f6c] font-bold">Return to Shop</Link>
                 </div>
             </div>
         );
     }
 
-    const trustMarkers = [
-        { icon: <ShieldCheck size={20} />, label: 'Genuine', desc: '100% Quality' },
-        { icon: <Truck size={20} />, label: 'Free Shipping', desc: 'Over ₹1999' },
-        { icon: <RotateCcw size={20} />, label: 'Easy Returns', desc: '7-Day Window' }
-    ];
+    const originalPrice = Math.floor(product.price * 1.5);
+    const discountPercent = 33;
 
     const handleAddToCart = () => {
-        addToCart({ ...product, quantity, size: selectedSize });
+        if (!selectedSize) {
+           alert("Please select a size");
+           return;
+        }
+        addToCart({ ...product, quantity: 1, size: selectedSize });
         navigate('/cart');
     };
 
     return (
-        <div className="min-h-screen bg-white pt-48 pb-32">
-            <div className="container-wide">
-                
-                {/* ELEGANT BREADCRUMBS */}
-                <nav className="flex items-center gap-4 mb-20">
-                    <Link to="/shop" className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 hover:text-indigo-700 transition-colors flex items-center gap-2">
-                        <ChevronLeft size={14} />
-                        BACK TO SHOP
-                    </Link>
-                    <div className="h-4 w-px bg-slate-100"></div>
-                    <div className="flex items-center gap-3">
-                       <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-800">{product.category}</span>
-                       <span className="text-slate-200">/</span>
-                       <span className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-700">{product.name}</span>
-                    </div>
+        <div className="min-h-screen bg-white pt-24 pb-20">
+            <div className="max-w-[1240px] mx-auto px-4">
+                {/* Breadcrumbs */}
+                <nav className="flex items-center gap-2 py-8 text-[14px]">
+                    <Link to="/" className="text-[#282c3f] hover:font-bold">Home</Link>
+                    <span className="text-[#696b79]">/</span>
+                    <Link to="/shop" className="text-[#282c3f] hover:font-bold">Clothing</Link>
+                    <span className="text-[#696b79]">/</span>
+                    <span className="font-bold text-[#282c3f]">{product.name}</span>
                 </nav>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 xl:gap-24 items-start">
-                    
-                    {/* IMAGE SECTION - EDITORIAL FEEL */}
-                    <div className="lg:col-span-7 space-y-8">
-                        <motion.div 
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
-                            className="aspect-[4/5] bg-white relative overflow-hidden rounded-[4rem] group cursor-zoom-in"
-                        >
-                            <img 
-                                src={product.image} 
-                                alt={product.name} 
-                                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
-                            />
-                            
-                            <div className="absolute top-10 left-10 px-6 py-3 glass rounded-full text-[10px] font-black text-slate-900 uppercase tracking-ultra-tight">
-                                SEASON 01 DROP
-                            </div>
-
-                            <button className="absolute top-10 right-10 w-16 h-16 glass rounded-full flex items-center justify-center text-slate-900 hover:text-red-500 transition-all hover:scale-110 active:scale-95 shadow-xl">
-                                <Heart size={24} />
-                            </button>
-                        </motion.div>
-
-                        <div className="grid grid-cols-4 gap-6 px-4">
-                           {[...Array(4)].map((_, i) => (
-                             <div key={i} className="aspect-square bg-slate-50 rounded-[2rem] overflow-hidden cursor-pointer hover:border-2 hover:border-indigo-600 transition-all group">
-                                <img src={product.image} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700" />
-                             </div>
-                           ))}
+                <div className="flex flex-col md:flex-row gap-12">
+                    {/* Left: Image Gallery */}
+                    <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="aspect-[3/4] overflow-hidden">
+                           <img src={product.image} alt={product.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 cursor-zoom-in" />
+                        </div>
+                        <div className="aspect-[3/4] overflow-hidden">
+                           <img src={product.image} alt={product.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 cursor-zoom-in" />
+                        </div>
+                        <div className="aspect-[3/4] overflow-hidden">
+                           <img src={product.image} alt={product.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 cursor-zoom-in" />
+                        </div>
+                        <div className="aspect-[3/4] overflow-hidden">
+                           <img src={product.image} alt={product.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 cursor-zoom-in" />
                         </div>
                     </div>
 
-                    {/* CONTENT SECTION - REFINED TYPOGRAPHY */}
-                    <div className="lg:col-span-5 space-y-12">
-                        <div className="space-y-10">
-                            <div>
-                               <div className="flex items-center gap-3 mb-6">
-                                    <div className="flex text-indigo-700">
-                                        {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" strokeWidth={0} />)}
-                                    </div>
-                                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-ultra-tight">4.9 / 120 VERIFIED REVIEWS</span>
-                               </div>
-                               <h1 className="h1 tracking-ultra-tight mb-8 leading-[0.9]">{product.name}.</h1>
-                               <div className="flex items-end gap-6 pt-4">
-                                  <span className="text-6xl font-black text-slate-900 tracking-ultra-tight">₹{product.price}</span>
-                                  <span className="text-[10px] font-black text-indigo-700 uppercase tracking-[0.3em] bg- param($m) $m.Value -replace 'blue-', 'indigo-'  px-4 py-2 rounded-full mb-2">Exclusive Price</span>
-                               </div>
-                            </div>
-
-                            <p className="text-xl text-slate-500 font-medium leading-relaxed">
-                               {product.description || "A masterclass in urban utility. Engineered with premium tech-fabrics for Mumbai's climate, featuring our signature oversized silhouette and reinforced stitching for longevity."}
-                            </p>
-
-                            <div className="flex items-center gap-10 py-10 border-y border-slate-100">
-                               <div className="space-y-2">
-                                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Fabrication</p>
-                                  <p className="text-sm font-bold text-slate-900">100% Heavyweight Cotton</p>
-                               </div>
-                               <div className="space-y-2">
-                                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Fit Type</p>
-                                  <p className="text-sm font-bold text-slate-900">Relaxed Oversized</p>
-                               </div>
+                    {/* Right: Product Details */}
+                    <div className="w-full md:w-[450px] space-y-6 md:sticky md:top-24 h-fit">
+                        <div>
+                            <h1 className="text-[24px] font-bold text-[#282c3f] mb-1 uppercase">DRI by Driplet</h1>
+                            <h2 className="text-[20px] text-[#696b79] font-normal leading-tight">{product.name}</h2>
+                            <div className="mt-4 flex items-center gap-1 border border-[#eaeaec] w-fit px-2 py-1 rounded-sm cursor-pointer hover:border-[#282c3f]">
+                               <span className="text-[14px] font-bold">4.2</span>
+                               <Star size={14} className="fill-[#14958f] text-[#14958f]" />
+                               <span className="text-[#696b79] border-l border-[#eaeaec] pl-1 ml-1 text-[14px]">2.1k Ratings</span>
                             </div>
                         </div>
 
-                        {/* SELECTORS */}
-                        <div className="space-y-12">
-                            {/* SIZE SELECTOR */}
-                            <div className="space-y-6">
-                                <div className="flex justify-between items-center">
-                                   <label className="text-[10px] font-black text-slate-900 uppercase tracking-ultra-tight">Select Silhouette Size</label>
-                                   <button className="text-[10px] font-black text-indigo-700 uppercase tracking-ultra-tight hover:underline">Size Chart +</button>
-                                </div>
-                                <div className="grid grid-cols-4 gap-4">
-                                    {['S', 'M', 'L', 'XL'].map(size => (
-                                        <button 
-                                            key={size}
-                                            onClick={() => setSelectedSize(size)}
-                                            className={`py-5 rounded-2xl font-black text-sm transition-all border ${
-                                                selectedSize === size 
-                                                ? 'bg-slate-900 text-white border-slate-900 shadow-2xl scale-105' 
-                                                : 'bg-white text-slate-900 border-slate-100 hover:border-slate-300'
-                                            }`}
-                                        >
-                                            {size}
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
+                        <div className="border-t border-[#eaeaec] pt-6 flex items-baseline gap-3">
+                            <span className="text-[24px] font-bold text-[#282c3f]">₹{product.price}</span>
+                            <span className="text-[20px] text-[#696b79] line-through">MRP ₹{originalPrice}</span>
+                            <span className="text-[20px] text-[#ff905a] font-bold">({discountPercent}% OFF)</span>
+                        </div>
+                        <p className="text-[14px] font-bold text-[#03a685]">inclusive of all taxes</p>
 
-                            {/* CTAS */}
-                            <div className="space-y-6 pt-4">
-                                <div className="flex gap-4">
-                                    <div className="flex items-center bg-slate-50 rounded-2xl p-1.5 border border-slate-100">
-                                        <button 
-                                            onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                                            className="w-12 h-14 flex items-center justify-center text-slate-400 hover:text-slate-900 transition-colors"
-                                        ><Minus size={20} /></button>
-                                        <span className="w-12 text-center font-black text-slate-900 text-xl">{quantity}</span>
-                                        <button 
-                                            onClick={() => setQuantity(quantity + 1)}
-                                            className="w-12 h-14 flex items-center justify-center text-slate-400 hover:text-slate-900 transition-colors"
-                                        ><Plus size={20} /></button>
-                                    </div>
+                        {/* Size Selection */}
+                        <div className="pt-6">
+                            <div className="flex justify-between items-center mb-4">
+                               <h3 className="text-[16px] font-bold text-[#282c3f] uppercase">Select Size</h3>
+                               <button className="text-[#ff3f6c] text-[14px] font-bold uppercase hover:underline">Size Chart {'>'}</button>
+                            </div>
+                            <div className="flex flex-wrap gap-4">
+                                {['S', 'M', 'L', 'XL', 'XXL'].map(size => (
                                     <button 
-                                        onClick={handleAddToCart}
-                                        className="btn-primary flex-1 py-5 text-lg flex items-center justify-center gap-3 active:scale-95"
+                                        key={size}
+                                        onClick={() => setSelectedSize(size)}
+                                        className={`w-12 h-12 flex items-center justify-center rounded-full border-2 text-[14px] font-bold transition-all ${
+                                            selectedSize === size 
+                                            ? 'border-[#ff3f6c] text-[#ff3f6c]' 
+                                            : 'border-[#eaeaec] text-[#282c3f] hover:border-[#ff3f6c]/50'
+                                        }`}
                                     >
-                                        <ShoppingBag size={22} /> Add To Bag
+                                        {size}
                                     </button>
-                                </div>
-                                <button className="w-full py-5 text-slate-400 font-black text-[10px] uppercase tracking-[0.3em] border border-slate-100 rounded-2xl hover:bg-slate-50 transition-all flex items-center justify-center gap-3">
-                                   <Share2 size={16} /> SHARE THIS DROP
-                                </button>
+                                ))}
                             </div>
                         </div>
 
-                        {/* PREMIUM TRUST MARKERS */}
-                        <div className="grid grid-cols-3 gap-8 p-10 bg-slate-50 rounded-[3rem]">
-                           {trustMarkers.map((m, i) => (
-                               <div key={i} className="flex flex-col items-center text-center gap-4">
-                                   <div className="w-12 h-12 bg-white text-indigo-700 rounded-[1.2rem] flex items-center justify-center shadow-premium">
-                                       {m.icon}
-                                   </div>
-                                   <div className="space-y-1">
-                                       <p className="text-[10px] font-black text-slate-900 uppercase tracking-widest">{m.label}</p>
-                                       <p className="text-[8px] text-slate-400 font-bold uppercase tracking-widest opacity-80">{m.desc}</p>
-                                   </div>
-                               </div>
-                           ))}
+                        {/* Action Buttons */}
+                        <div className="pt-8 flex gap-4">
+                            <button 
+                                onClick={handleAddToCart}
+                                className="flex-1 bg-[#ff3f6c] text-white py-4 rounded-sm font-bold flex items-center justify-center gap-3 hover:bg-[#f33560] transition-all"
+                            >
+                                <ShoppingBag size={20} /> ADD TO BAG
+                            </button>
+                            <button className="flex-1 border border-[#d4d5d9] text-[#282c3f] py-4 rounded-sm font-bold flex items-center justify-center gap-3 hover:border-[#282c3f] transition-all">
+                                <Heart size={20} /> WISHLIST
+                            </button>
+                        </div>
+
+                        {/* Delivery Options */}
+                        <div className="pt-10 space-y-6">
+                            <h3 className="text-[16px] font-bold text-[#282c3f] uppercase flex items-center gap-4">
+                                Delivery Options <Truck size={20} />
+                            </h3>
+                            <div className="flex border border-[#eaeaec] rounded-sm max-w-sm">
+                                <input 
+                                    type="text" 
+                                    placeholder="Enter Pincode" 
+                                    className="flex-1 px-4 py-3 outline-none text-sm font-bold"
+                                    value={pincode}
+                                    onChange={(e) => setPincode(e.target.value)}
+                                />
+                                <button className="px-6 text-[#ff3f6c] font-bold text-sm">Check</button>
+                            </div>
+                            <p className="text-[12px] text-[#696b79]">Please enter PIN code to check delivery time & Pay on Delivery Availability</p>
+                            
+                            <ul className="space-y-4 pt-4">
+                                <li className="flex items-start gap-4 text-[14px] text-[#282c3f]">
+                                    <Truck size={20} className="text-[#696b79]" />
+                                    <span>100% Original Products</span>
+                                </li>
+                                <li className="flex items-start gap-4 text-[14px] text-[#282c3f]">
+                                    <RotateCcw size={20} className="text-[#696b79]" />
+                                    <span>14 days return & exchange</span>
+                                </li>
+                                <li className="flex items-start gap-4 text-[14px] text-[#282c3f]">
+                                    <ShieldCheck size={20} className="text-[#696b79]" />
+                                    <span>Try & Buy might be available</span>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>

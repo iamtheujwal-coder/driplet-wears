@@ -1,17 +1,17 @@
 import { useState, useMemo } from 'react';
-import { Search, SlidersHorizontal, ChevronDown, Frown, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ChevronDown, Search } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import productsData from '../data/products.json';
-import { motion, AnimatePresence } from 'framer-motion';
 
 const Shop = () => {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeSort, setActiveSort] = useState('Featured');
-  const [isFilterOpen, setIsFilterOpen] = useState(true);
+  const [activeSort, setActiveSort] = useState('Recommended');
 
   const categories = ['All', 'Hoodies', 'Tees', 'Bottoms', 'Accessories'];
-  const sortOptions = ['Featured', 'Price: Low to High', 'Price: High to Low', 'Newest'];
+  const brands = ['Driplet', 'DRI by Driplet', 'Urban', 'Elegance'];
+  const sortOptions = ['Recommended', 'Price: Low to High', 'Price: High to Low', 'Newest', 'Popularity'];
 
   const filteredAndSortedProducts = useMemo(() => {
     let result = productsData.filter(product => {
@@ -30,7 +30,6 @@ const Shop = () => {
       case 'Newest':
         result.sort((a, b) => b.id - a.id);
         break;
-      case 'Featured':
       default:
         break;
     }
@@ -39,178 +38,128 @@ const Shop = () => {
   }, [activeCategory, searchQuery, activeSort]);
 
   return (
-    <div className="min-h-screen bg-white pt-40 pb-32">
-      <div className="container-wide">
+    <div className="min-h-screen bg-white pt-24 pb-20">
+      {/* Breadcrumbs & Meta */}
+      <div className="max-w-[1600px] mx-auto px-4 py-4">
+        <p className="text-[14px] text-[#282c3f]">
+          <Link to="/" className="hover:font-bold">Home</Link> / <span className="font-bold">Clothing</span>
+        </p>
+        <h1 className="text-[16px] font-bold text-[#282c3f] mt-4 uppercase">
+           {activeCategory} Clothing <span className="text-[#696b79] font-normal lowercase">- {filteredAndSortedProducts.length} items</span>
+        </h1>
+      </div>
+
+      <div className="max-w-[1600px] mx-auto px-4 flex flex-col md:flex-row gap-0 border-t border-[#eaeaec]">
         
-        {/* SHOP HEADER */}
-        <div className="mb-20 flex flex-col md:flex-row justify-between items-end gap-10">
-           <div className="space-y-6">
-              <span className="text-[10px] font-black tracking-[0.5em] text-indigo-700 uppercase">Driplet / Official Shop</span>
-              <h1 className="h1 tracking-ultra-tight">
-                {activeCategory === 'All' ? 'The Collection.' : activeCategory + '.'}
-              </h1>
-              <p className="text-xl text-slate-500 font-medium max-w-xl">
-                Curation of technical silhouettes and premium fabrics engineered for Mumbai's urban climate.
-              </p>
-           </div>
-           
-           <div className="flex items-center gap-6 w-full md:w-auto">
-              <div className="relative group flex-1 md:w-80">
-                 <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-700 transition-colors" size={20} />
-                 <input 
-                    type="text" 
-                    placeholder="Search collection..." 
-                    className="w-full bg-slate-50 border border-slate-100 rounded-2xl py-5 pl-16 pr-8 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:bg-white transition-all"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                 />
-              </div>
-              
-              <button 
-                onClick={() => setIsFilterOpen(!isFilterOpen)}
-                className={`btn-secondary px-8 flex items-center gap-3 transition-all ${isFilterOpen ? 'bg-slate-900 text-white border-slate-900' : ''}`}
-              >
-                <SlidersHorizontal size={18} />
-                <span className="uppercase tracking-widest text-[10px] font-black">Filters</span>
-              </button>
-           </div>
-        </div>
+        {/* Filters Sidebar */}
+        <aside className="hidden md:block w-[260px] flex-shrink-0 border-r border-[#eaeaec] pt-6 pr-4">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-[16px] font-bold text-[#282c3f] uppercase">Filters</h2>
+            <button className="text-[#ff3f6c] text-[12px] font-bold uppercase" onClick={() => {setActiveCategory('All'); setSearchQuery('');}}>Clear All</button>
+          </div>
 
-        <div className="flex flex-col lg:flex-row gap-16">
-          {/* FILTER SIDEBAR - PREMIUM DRAWER STYLE */}
-          <AnimatePresence>
-            {isFilterOpen && (
-              <motion.div 
-                initial={{ width: 0, opacity: 0, x: -20 }}
-                animate={{ width: 300, opacity: 1, x: 0 }}
-                exit={{ width: 0, opacity: 0, x: -20 }}
-                transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-                className="hidden lg:block shrink-0"
-              >
-                <div className="sticky top-40 space-y-12">
-                    <div className="space-y-8">
-                        <div>
-                           <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-6">Categories</h3>
-                           <div className="flex flex-col gap-3">
-                               {categories.map(cat => (
-                                   <button
-                                       key={cat}
-                                       onClick={() => setActiveCategory(cat)}
-                                       className={`group flex items-center justify-between text-left px-4 py-3 rounded-xl text-sm font-black transition-all ${
-                                         activeCategory === cat 
-                                           ? 'bg-indigo-700 text-white shadow-lg shadow-indigo-700/20' 
-                                           : 'text-slate-900 hover:bg-slate-50'
-                                       }`}
-                                   >
-                                       <span className="tracking-tight">{cat}</span>
-                                       <span className={`text-[10px] ${activeCategory === cat ? 'text-white/60' : 'text-slate-400'}`}>
-                                         {productsData.filter(p => cat === 'All' || p.category === cat).length}
-                                       </span>
-                                   </button>
-                               ))}
-                           </div>
-                        </div>
-
-                        <div className="pt-8 border-t border-slate-100">
-                           <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-6">Sort Ordering</h3>
-                           <div className="flex flex-col gap-3">
-                               {sortOptions.map(sort => (
-                                   <button 
-                                       key={sort} 
-                                       onClick={() => setActiveSort(sort)}
-                                       className={`text-left px-4 py-3 rounded-xl text-sm font-black transition-all ${
-                                         activeSort === sort 
-                                           ? 'bg-slate-900 text-white' 
-                                           : 'text-slate-900 hover:bg-slate-50'
-                                       }`}
-                                   >
-                                       {sort}
-                                   </button>
-                               ))}
-                           </div>
-                        </div>
-                    </div>
-                    
-                    {/* Newsletter in Sidebar */}
-                    <div className="p-8 bg- param($m) $m.Value -replace 'blue-', 'indigo-'  rounded-[2rem] space-y-4">
-                        <p className="text-xs font-black text-indigo-700 uppercase tracking-widest">Driplet Club</p>
-                        <p className="text-sm font-bold text-slate-900 leading-relaxed">Join for early access to seasonal drops.</p>
-                        <button className="w-full py-3 bg-white border border- param($m) $m.Value -replace 'blue-', 'indigo-'  rounded-xl text-[10px] font-black uppercase tracking-widest text-indigo-700 hover:bg-indigo-700 hover:text-white transition-all">
-                           Subscribe
-                        </button>
-                    </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* PRODUCT GRID */}
-          <div className="flex-1">
-            <div className="mb-10 flex items-center justify-between pb-6 border-b border-slate-100">
-               <span className="text-sm font-bold text-slate-400">
-                  Showing <span className="text-slate-900">{filteredAndSortedProducts.length}</span> results
-               </span>
-               <div className="flex items-center gap-2">
-                  {activeCategory !== 'All' && (
-                     <button 
-                        onClick={() => setActiveCategory('All')}
-                        className="flex items-center gap-2 px-3 py-1 bg-slate-100 rounded-full text-[10px] font-black uppercase tracking-widest text-slate-500 hover:bg-slate-200 transition-colors"
-                     >
-                        {activeCategory} <X size={12} />
-                     </button>
-                  )}
-               </div>
-            </div>
-
-            {filteredAndSortedProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-16">
-                {filteredAndSortedProducts.map((product, i) => (
-                  <motion.div
-                    key={product.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05, duration: 0.5 }}
-                  >
-                    <ProductCard product={product} />
-                  </motion.div>
+          <div className="space-y-8">
+            {/* Categories */}
+            <div className="pb-6 border-b border-[#eaeaec]">
+              <h3 className="text-[14px] font-bold text-[#282c3f] uppercase mb-4">Categories</h3>
+              <div className="space-y-2">
+                {categories.map(cat => (
+                  <label key={cat} className="flex items-center gap-2 cursor-pointer group">
+                    <input 
+                      type="radio" 
+                      name="category" 
+                      checked={activeCategory === cat}
+                      onChange={() => setActiveCategory(cat)}
+                      className="accent-[#ff3f6c] w-4 h-4"
+                    />
+                    <span className={`text-[14px] ${activeCategory === cat ? 'text-[#ff3f6c] font-bold' : 'text-[#282c3f]'} group-hover:font-bold`}>{cat}</span>
+                  </label>
                 ))}
               </div>
-            ) : (
-              <div className="py-40 flex flex-col items-center justify-center text-center px-4">
-                 <div className="w-24 h-24 bg-slate-50 rounded-full flex items-center justify-center mb-8">
-                    <Frown size={40} className="text-slate-300" />
-                 </div>
-                 <h2 className="text-3xl font-black tracking-tight text-slate-900 mb-4">No Matches Found</h2>
-                 <p className="text-slate-500 font-medium mb-12 max-w-md">Our intelligence couldn't locate any items matching your current filters.</p>
-                 <button 
-                    onClick={() => {setSearchQuery(''); setActiveCategory('All'); setActiveSort('Featured');}}
-                    className="btn-primary"
-                 >
-                    Reset Collection
-                 </button>
+            </div>
+
+            {/* Brands */}
+            <div className="pb-6 border-b border-[#eaeaec]">
+              <h3 className="text-[14px] font-bold text-[#282c3f] uppercase mb-4">Brand</h3>
+              <div className="space-y-2">
+                {brands.map(brand => (
+                  <label key={brand} className="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" className="accent-[#ff3f6c] w-4 h-4" />
+                    <span className="text-[14px] text-[#282c3f] hover:font-bold transition-all">{brand}</span>
+                  </label>
+                ))}
               </div>
-            )}
-            
-            {/* PAGINATION */}
-            {filteredAndSortedProducts.length > 0 && (
-                <div className="mt-32 flex flex-col items-center gap-8">
-                    <div className="flex items-center gap-4">
-                       {[1, 2, 3].map(page => (
-                          <button key={page} className={`w-12 h-12 rounded-2xl font-black text-sm transition-all ${page === 1 ? 'bg-slate-900 text-white shadow-xl shadow-slate-900/20' : 'bg-slate-50 text-slate-900 hover:bg-slate-100'}`}>
-                             {page}
-                          </button>
-                       ))}
-                    </div>
-                    <button className="text-sm font-black uppercase tracking-[0.3em] text-slate-400 hover:text-indigo-700 transition-colors">
-                       Load More
-                    </button>
-                </div>
-            )}
+            </div>
+
+            {/* Price Range */}
+            <div className="pb-6 border-b border-[#eaeaec]">
+              <h3 className="text-[14px] font-bold text-[#282c3f] uppercase mb-4">Price</h3>
+              <div className="space-y-2">
+                {['Rs. 499 to Rs. 1499', 'Rs. 1499 to Rs. 2499', 'Rs. 2499 to Rs. 3499'].map(range => (
+                  <label key={range} className="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" className="accent-[#ff3f6c] w-4 h-4" />
+                    <span className="text-[14px] text-[#282c3f]">{range}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
+        </aside>
+
+        {/* Main Product Area */}
+        <main className="flex-1 pt-6 md:pl-8">
+          {/* Sorting & Search */}
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+            <div className="relative w-full sm:w-64">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#696b79]" size={16} />
+              <input 
+                type="text" 
+                placeholder="Search..." 
+                className="w-full bg-[#f5f5f6] border-none py-2 pl-10 pr-4 text-sm outline-none"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
+
+            <div className="relative group self-end sm:self-auto">
+               <button className="border border-[#d4d5d9] px-4 py-2 flex items-center gap-8 text-[14px] text-[#282c3f] min-w-[200px] justify-between group">
+                  <span>Sort by: <span className="font-bold">{activeSort}</span></span>
+                  <ChevronDown size={16} className="text-[#696b79]" />
+               </button>
+               <div className="absolute top-full right-0 w-full bg-white border border-[#d4d5d9] shadow-xl z-30 hidden group-hover:block translate-y-[-1px]">
+                  {sortOptions.map(option => (
+                    <button 
+                      key={option} 
+                      onClick={() => setActiveSort(option)}
+                      className="w-full text-left px-4 py-3 text-[14px] text-[#282c3f] hover:bg-[#f5f5f6]"
+                    >
+                      {option}
+                    </button>
+                  ))}
+               </div>
+            </div>
+          </div>
+
+          {/* Product Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 border-t border-l border-[#eaeaec]">
+             {filteredAndSortedProducts.map(product => (
+               <div key={product.id} className="border-r border-b border-[#eaeaec]">
+                  <ProductCard product={product} />
+               </div>
+             ))}
+          </div>
+
+          {filteredAndSortedProducts.length === 0 && (
+            <div className="py-20 text-center">
+               <h2 className="text-xl font-bold text-[#282c3f]">No products found</h2>
+               <p className="text-[#696b79]">Try adjusting your filters or search query.</p>
+            </div>
+          )}
+        </main>
       </div>
     </div>
   );
 };
 
+import { Link } from 'react-router-dom';
 export default Shop;

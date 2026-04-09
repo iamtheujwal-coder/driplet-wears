@@ -3,35 +3,34 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '../context/CartContext';
-import { MessageSquare, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 const Layout = () => {
   const { notification } = useCart();
 
   return (
-    <div className="min-h-screen flex flex-col pt-20 bg-white selection:bg- param($m) $m.Value -replace 'blue-', 'indigo-'  selection:text- param($m) $m.Value -replace 'blue-', 'indigo-' ">
+    <div className="min-h-screen flex flex-col pt-[80px] bg-white selection:bg-[#ff3f6c] selection:text-white">
       <Navbar />
       <main className="flex-grow">
         <Outlet />
       </main>
       <Footer />
 
-      {/* Modern Toast Notifications */}
+      {/* Standard Toast Notifications */}
       <div className="fixed bottom-8 right-8 z-[100] pointer-events-none p-4 max-w-sm w-full">
-        <AnimatePresence>
+        <AnimatePresence mode="wait">
           {notification?.show && (
             <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              className="pointer-events-auto bg-slate-900 text-white p-5 rounded-2xl shadow-2xl shadow-slate-200/50 flex items-center gap-4 border border-slate-800"
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="pointer-events-auto bg-[#282c3f] text-white p-4 rounded-sm shadow-xl flex items-center gap-4"
             >
-              <div className="w-10 h-10 bg-indigo-700/20 text-indigo-500 rounded-full flex items-center justify-center flex-shrink-0">
-                <CheckCircle2 size={20} />
+              <div className="w-8 h-8 bg-[#03a685] text-white rounded-full flex items-center justify-center flex-shrink-0">
+                <CheckCircle2 size={18} />
               </div>
               <div className="flex-1">
-                <span className="text-[10px] font-black tracking-widest text-slate-500 uppercase block mb-1">Update</span>
-                <p className="text-sm font-bold text-white tracking-tight">
+                <p className="text-[14px] font-bold text-white tracking-tight">
                    {notification.message}
                 </p>
               </div>

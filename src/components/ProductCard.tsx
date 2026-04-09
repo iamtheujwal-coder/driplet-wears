@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ShoppingCart } from 'lucide-react';
-import { useCart } from '../context/CartContext';
+import { Star } from 'lucide-react';
 
 interface Product {
   id: number;
@@ -12,62 +11,57 @@ interface Product {
 }
 
 const ProductCard = ({ product }: { product: Product }) => {
-  const { addToCart } = useCart();
+  // Mocking original price and discount percent for Myntra aesthetic
+  const originalPrice = Math.floor(product.price * 1.5);
+  const discountPercent = 33;
+  const rating = (4 + Math.random()).toFixed(1);
+  const revCount = Math.floor(Math.random() * 200) + 10;
 
   return (
-    <div className="product-card group relative flex flex-col h-full bg-white">
+    <div className="product-card group relative flex flex-col h-full bg-white transition-all">
       {/* Product Image */}
-      <div className="product-image-container flex-shrink-0">
+      <div className="product-image-container flex-shrink-0 relative overflow-hidden">
         <Link to={`/product/${product.id}`} className="block w-full h-full">
           <img 
             src={product.image} 
             alt={product.name}
-            className="product-image"
+            className="product-image transition-transform duration-700 hover:scale-105"
             loading="lazy"
           />
         </Link>
         
-        {/* Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-2 z-10">
-           {product.isNew && (
-             <span className="bg-indigo-700 text-white px-2 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-wider rounded-sm shadow-sm">
-               New
-             </span>
-           )}
-        </div>
-
-        {/* Quick Add Button */}
-        <div className="absolute bottom-4 left-0 right-0 px-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 z-20">
-           <button 
-             onClick={(e) => {
-               e.preventDefault();
-               addToCart({ ...product, quantity: 1 })
-             }}
-             className="w-full bg-white text-slate-900 border border-slate-200 py-3 font-semibold text-sm flex items-center justify-center gap-2 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-colors rounded-md shadow-lg"
-           >
-              <ShoppingCart size={16} />
-              Quick Add
-           </button>
+        {/* Rating Badge (Always on image bottom-left) */}
+        <div className="absolute bottom-2 left-2 bg-white/90 backdrop-blur-sm px-1.5 py-0.5 rounded-sm flex items-center gap-1 shadow-sm opacity-90">
+           <span className="text-[10px] font-bold text-[#282c3f]">{rating}</span>
+           <Star size={10} className="fill-[#14958f] text-[#14958f]" />
+           <span className="text-[10px] text-[#282c3f] border-l border-slate-300 pl-1">{revCount}</span>
         </div>
       </div>
 
       {/* Product Information */}
-      <div className="p-5 flex flex-col flex-1">
-        <div className="mb-2">
-           <p className="text-xs text-slate-500 font-medium uppercase tracking-wider mb-1">
-              {product.category}
-           </p>
-           <h3 className="text-base font-bold text-slate-900 leading-tight group-hover:text-indigo-700 transition-colors line-clamp-2">
-              <Link to={`/product/${product.id}`}>{product.name}</Link>
+      <div className="p-3 flex flex-col flex-1">
+        <div className="mb-1">
+           <h4 className="text-[14px] font-bold text-[#282c3f] uppercase tracking-wide">
+              DRI <span className="text-[#696b79] font-normal lowercase tracking-normal">by Driplet</span>
+           </h4>
+           <h3 className="text-[14px] text-[#696b79] truncate font-normal">
+              {product.name}
            </h3>
         </div>
         
-        <div className="mt-auto pt-4 flex items-center justify-between">
-           <p className="text-lg font-black text-slate-900">₹{product.price}</p>
-           <div className="flex gap-1">
-              {/* Optional Color dots if we want to show variants later */}
-           </div>
+        <div className="mt-2 flex items-center gap-2">
+           <span className="text-[14px] font-bold text-[#282c3f]">₹{product.price}</span>
+           <span className="text-[12px] text-[#696b79] line-through">₹{originalPrice}</span>
+           <span className="text-[12px] text-[#ff905a] font-bold">({discountPercent}% OFF)</span>
         </div>
+      </div>
+      
+      {/* Hover Information (Optional: Myntra sometimes shows a wishlisted overlay or size selection) */}
+      <div className="absolute inset-x-0 bottom-0 bg-white p-3 translate-y-full group-hover:translate-y-0 transition-transform shadow-lg z-20 hidden md:block border border-[#eaeaec] border-t-0">
+         <button className="w-full border border-[#d4d5d9] py-2 text-[12px] font-bold text-[#282c3f] uppercase hover:border-[#282c3f] transition-all">
+            Add to Wishlist
+         </button>
+         <p className="text-[10px] text-[#696b79] mt-2 text-center uppercase tracking-wider">Sizes: S, M, L, XL</p>
       </div>
     </div>
   );
