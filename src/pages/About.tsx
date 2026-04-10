@@ -1,70 +1,102 @@
-import { ShieldCheck, Sparkles, Globe, Target, Heart } from 'lucide-react';
+import { ShieldCheck, Sparkles, Globe, Target, Heart, Users, Award, TrendingUp } from 'lucide-react';
 
 const About = () => {
   return (
-    <div className="min-h-screen bg-white pt-32 pb-20">
-      <div className="max-w-[1000px] mx-auto px-4">
-        
-        <div className="text-center mb-16">
-          <h1 className="text-[40px] font-bold text-[#282c3f] tracking-tight mb-4 text-center">About Driplet</h1>
-          <p className="text-[18px] text-[#696b79] max-w-2xl mx-auto leading-relaxed">
-            Redefining fashion for the modern era. Quality, expression, and accessibility in every thread.
+    <div className="min-h-screen bg-[#f5f5f6] pt-[100px] pb-20">
+      
+      {/* Hero */}
+      <div className="bg-white py-16 mb-8">
+        <div className="max-w-[1200px] mx-auto px-4 md:px-10">
+          <h1 className="text-[32px] md:text-[40px] font-[900] text-[#282c3f] uppercase tracking-tight mb-4">About Driplet</h1>
+          <p className="text-[16px] text-[#696b79] max-w-2xl leading-relaxed">
+            India's leading fashion & lifestyle destination — bringing you the best from global and homegrown brands.
           </p>
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center mb-24">
-          <div className="aspect-[4/5] rounded-sm overflow-hidden bg-[#f5f5f6]">
-            <img 
-               src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=2574&auto=format&fit=crop" 
-               alt="Brand Vision" 
-               className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
-            />
-          </div>
-          <div className="space-y-8">
-            <h2 className="text-[28px] font-bold text-[#282c3f] leading-tight">
-               Our mission is to bring high-end quality to your <span className="text-[#ff3f6c]">everyday essentials.</span>
-            </h2>
-            <div className="space-y-6 text-[16px] text-[#535766] leading-relaxed">
-              <p>
-                Driplet was born out of a desire for simplicity and quality. We believe that what you wear should be a reflection of your lifestyle—efficient, expressive, and enduring.
-              </p>
-              <p>
-                Founded in 2026, we've rapidly grown into a community of fashion-forward individuals who value substance as much as style.
-              </p>
+      <div className="max-w-[1200px] mx-auto px-4 md:px-10 space-y-8">
+        
+        {/* Stats Row */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { value: '5000+', label: 'Brands', icon: <Award size={20} /> },
+            { value: '8 Lakh+', label: 'Products', icon: <TrendingUp size={20} /> },
+            { value: '1 Cr+', label: 'Happy Customers', icon: <Users size={20} /> },
+            { value: '19000+', label: 'PIN Codes Served', icon: <Target size={20} /> },
+          ].map((stat, i) => (
+            <div key={i} className="bg-white p-6 text-center border border-[#eaeaec]">
+              <div className="text-[#ff3f6c] flex justify-center mb-3">{stat.icon}</div>
+              <h3 className="text-[24px] font-[900] text-[#282c3f]">{stat.value}</h3>
+              <p className="text-[14px] text-[#696b79] font-bold uppercase tracking-wider mt-1">{stat.label}</p>
             </div>
-            
-            <div className="grid grid-cols-2 gap-4 pt-4">
-              <div className="p-4 bg-[#f5f5f6] rounded-sm text-center">
-                 <Target size={20} className="mx-auto mb-2 text-[#ff3f6c]" />
-                 <p className="text-[12px] font-bold text-[#282c3f] uppercase">Focus</p>
-                 <p className="text-[11px] text-[#696b79]">Exceptional fits</p>
+          ))}
+        </div>
+
+        {/* Our Story */}
+        <div className="bg-white p-8 md:p-12 border border-[#eaeaec]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-[12px] font-bold text-[#ff3f6c] uppercase tracking-[0.3em] mb-4">Our Story</h2>
+              <h3 className="text-[24px] font-[900] text-[#282c3f] mb-6 leading-tight">
+                Making fashion accessible to everyone, everywhere.
+              </h3>
+              <div className="space-y-4 text-[14px] text-[#535766] leading-relaxed">
+                <p>
+                  Driplet was born out of a desire for simplicity and quality. We believe that what you wear should be a reflection of your lifestyle—efficient, expressive, and enduring.
+                </p>
+                <p>
+                  Founded in 2026, we've rapidly grown into a community of fashion-forward individuals who value substance as much as style. Our curated collections span across Men, Women, Kids, Home & Living, and Beauty.
+                </p>
               </div>
-              <div className="p-4 bg-[#f5f5f6] rounded-sm text-center">
-                 <Heart size={20} className="mx-auto mb-2 text-[#ff3f6c]" />
-                 <p className="text-[12px] font-bold text-[#282c3f] uppercase">Values</p>
-                 <p className="text-[11px] text-[#696b79]">Transparency</p>
-              </div>
+            </div>
+            <div className="aspect-[4/5] overflow-hidden bg-[#f5f5f6]">
+              <img 
+                src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=2574&auto=format&fit=crop" 
+                alt="Brand Vision" 
+                className="w-full h-full object-cover"
+              />
             </div>
           </div>
         </div>
 
-        <div className="border-t border-[#eaeaec] pt-20">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+        {/* Values */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[
+            { icon: <ShieldCheck size={24} />, title: '100% Genuine', desc: 'Every product is sourced directly from brand-authorized channels.' },
+            { icon: <Sparkles size={24} />, title: 'Curated Selection', desc: 'Our team handpicks the best styles from thousands of brands.' },
+            { icon: <Globe size={24} />, title: 'Pan-India Delivery', desc: 'We deliver to 19,000+ pin codes with hassle-free returns.' },
+          ].map((pillar, i) => (
+            <div key={i} className="bg-white p-8 border border-[#eaeaec] space-y-4">
+              <div className="w-12 h-12 bg-[#feeef2] rounded-full flex items-center justify-center text-[#ff3f6c]">
+                {pillar.icon}
+              </div>
+              <h3 className="text-[16px] font-bold text-[#282c3f]">{pillar.title}</h3>
+              <p className="text-[14px] text-[#696b79] leading-relaxed">{pillar.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Why Shop With Us */}
+        <div className="bg-white p-8 md:p-12 border border-[#eaeaec]">
+          <h2 className="text-[12px] font-bold text-[#ff3f6c] uppercase tracking-[0.3em] mb-8">Why Driplet?</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
-              { icon: <ShieldCheck />, title: "Quality First", desc: "Every piece is crafted with premium fabrics and reinforced stitching." },
-              { icon: <Sparkles />, title: "Modern Design", desc: "Minimalist silhouettes designed for versatile styling." },
-              { icon: <Globe />, title: "Ethical Sourcing", desc: "We partner with ethical manufacturers for responsible production." }
-            ].map((pillar, i) => (
-              <div key={i} className="text-center space-y-4">
-                <div className="w-12 h-12 bg-[#feeef2] rounded-full flex items-center justify-center text-[#ff3f6c] mx-auto mb-6">
-                  {pillar.icon}
+              { title: 'Easy Returns', desc: '14-day hassle-free return policy on most products.' },
+              { title: 'Secure Payments', desc: 'PCI DSS compliant payment gateway with multiple options.' },
+              { title: 'Free Shipping', desc: 'Free delivery on prepaid orders above ₹499.' },
+              { title: 'Exclusive Offers', desc: 'App-exclusive deals and early access to sales.' },
+            ].map((item, i) => (
+              <div key={i} className="flex gap-4 items-start">
+                <div className="w-2 h-2 bg-[#ff3f6c] rounded-full mt-2 shrink-0"></div>
+                <div>
+                  <h4 className="text-[14px] font-bold text-[#282c3f] mb-1">{item.title}</h4>
+                  <p className="text-[14px] text-[#696b79]">{item.desc}</p>
                 </div>
-                <h3 className="text-[18px] font-bold text-[#282c3f] tracking-tight">{pillar.title}</h3>
-                <p className="text-[14px] text-[#696b79] leading-relaxed">{pillar.desc}</p>
               </div>
             ))}
           </div>
         </div>
+
       </div>
     </div>
   );

@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg-primary: #f5f5f6;
+  --bg-card: #ffffff;
+  --fg-primary: #282c3f;
+  --fg-secondary: #696b79;
+  --accent: #ff3f6c;
+  --accent-hover: #f33560;
+  --green: #03a685;
+  --orange: #ff905a;
+  --border: #eaeaec;
+  --sidebar-bg: #282c3f;
+  --sidebar-active: #ff3f6c;
+  --font-main: 'Assistant', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--fg-primary);
+  font-family: var(--font-main);
+  line-height: 1.4;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d4d5d9; border-radius: 10px; }

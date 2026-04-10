@@ -9,7 +9,7 @@ const Layout = () => {
   const { notification } = useCart();
 
   return (
-    <div className="min-h-screen flex flex-col pt-[80px] bg-white selection:bg-[#ff3f6c] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-white selection:bg-[#ff3f6c] selection:text-white overflow-x-hidden">
       <Navbar />
       <main className="flex-grow">
         <Outlet />

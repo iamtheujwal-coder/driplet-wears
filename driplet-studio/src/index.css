@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg-primary: #121212;
+  --bg-secondary: #1e1e1e;
+  --bg-card: #2a2a2a;
+  --fg-primary: #ffffff;
+  --fg-secondary: #a0a0a0;
+  --accent: #8b5cf6; /* Vibrant Purple */
+  --accent-light: #a78bfa;
+  --border: #333333;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+body { background: var(--bg-primary); color: var(--fg-primary); font-family: 'Assistant', sans-serif; line-height: 1.4; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #444; border-radius: 10px; }

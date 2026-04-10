@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 interface Product {
-  id: number;
+  id: number | string;
   name: string;
   price: number;
   category: string;
@@ -23,8 +23,8 @@ interface AddToCartParams {
 interface CartContextType {
   cart: CartItem[];
   addToCart: (params: AddToCartParams | Product) => void;
-  removeFromCart: (id: number, size?: string) => void;
-  updateQuantity: (id: number, delta: number, size?: string) => void;
+  removeFromCart: (id: number | string, size?: string) => void;
+  updateQuantity: (id: number | string, delta: number, size?: string) => void;
   clearCart: () => void;
   totalItems: number;
   subtotal: number;
@@ -77,14 +77,14 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       return [...prevCart, { ...product, quantity, size }];
     });
-    showNotification(`${product.name.toUpperCase()} // ALLOCATED TO BUNDLE`);
+    showNotification(`Added ${product.name} to your bag`);
   };
 
-  const removeFromCart = (id: number, size?: string) => {
+  const removeFromCart = (id: number | string, size?: string) => {
     setCart((prevCart) => prevCart.filter((item) => !(item.id === id && item.size === size)));
   };
 
-  const updateQuantity = (id: number, delta: number, size?: string) => {
+  const updateQuantity = (id: number | string, delta: number, size?: string) => {
     setCart((prevCart) =>
       prevCart.map((item) => {
         if (item.id === id && item.size === size) {

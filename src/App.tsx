@@ -12,6 +12,9 @@ import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import OrderSuccess from './pages/OrderSuccess';
 import Tracking from './pages/Tracking';
+import Wishlist from './pages/Wishlist';
+import Admin from './pages/Admin';
+import { ProtectedRoute, AdminRoute } from './components/ProtectedRoute';
 
 function App() {
   return (
@@ -27,9 +30,18 @@ function App() {
           <Route path="contact" element={<Contact />} />
           <Route path="login" element={<Login />} />
           <Route path="cart" element={<Cart />} />
-          <Route path="checkout" element={<Checkout />} />
-          <Route path="order-success" element={<OrderSuccess />} />
+          <Route path="wishlist" element={<Wishlist />} />
           <Route path="tracking" element={<Tracking />} />
+
+          {/* Protected Routes */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="checkout" element={<Checkout />} />
+            <Route path="order-success" element={<OrderSuccess />} />
+          </Route>
+
+          <Route element={<AdminRoute />}>
+            <Route path="admin" element={<Admin />} />
+          </Route>
         </Route>
       </Routes>
     </Router>

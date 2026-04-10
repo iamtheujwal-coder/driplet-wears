@@ -52,5 +52,59 @@
     "image": "https://images.unsplash.com/photo-1576850738804-2ec5099ca14b?q=80&w=2574&auto=format&fit=crop",
     "description": "Durable cotton, embroidered logo. Adjustable fit.",
     "sizes": ["One Size"]
+  },
+  {
+    "id": 7,
+    "name": "Cyberpunk Vest",
+    "price": 1499,
+    "category": "Outerwear",
+    "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=2562&auto=format&fit=crop",
+    "description": "Tech-wear vest with multiple utility pouches.",
+    "sizes": ["M", "L"]
+  },
+  {
+    "id": 8,
+    "name": "Y2K Flannel Shirt",
+    "price": 1299,
+    "category": "Shirts",
+    "image": "https://images.unsplash.com/photo-1506159904225-f82b8dd540ff?q=80&w=2574&auto=format&fit=crop",
+    "description": "Boxy fit, heavyweight brushed cotton flannel.",
+    "sizes": ["S", "M", "L", "XL"]
+  },
+  {
+    "id": 9,
+    "name": "Vanguard Zip Jacket",
+    "price": 2899,
+    "category": "Jackets",
+    "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=2536&auto=format&fit=crop",
+    "description": "Windproof and water-resistant. Stealth look.",
+    "sizes": ["M", "L", "XL"]
+  },
+  {
+    "id": 10,
+    "name": "Washed Denim Jeans",
+    "price": 1999,
+    "category": "Bottoms",
+    "image": "https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?q=80&w=2574&auto=format&fit=crop",
+    "description": "Vintage wash, relaxed straight fit.",
+    "sizes": ["28", "30", "32", "34"]
+  },
+  {
+    "id": 11,
+    "name": "Heavy Cotton Socks",
+    "price": 399,
+    "category": "Accessories",
+    "image": "https://images.unsplash.com/photo-1582966772680-860e372bb558?q=80&w=2527&auto=format&fit=crop",
+    "description": "Premium ribbed cotton crew socks.",
+    "sizes": ["One Size"]
+  },
+  {
+    "id": 12,
+    "name": "Phantom Beanie",
+    "price": 499,
+    "category": "Accessories",
+    "image": "https://images.unsplash.com/photo-1523455110531-1e9674c93f0b?q=80&w=2835&auto=format&fit=crop",
+    "description": "Warm, stretchy, and perfect for winter drip.",
+    "sizes": ["One Size"]
   }
 ]

@@ -18,14 +18,18 @@ const Tracking = () => {
         }
     }, [searchParams]);
 
-    const handleSearch = (id: string) => {
+    const handleSearch = async (id: string) => {
         if (!id) return;
         setIsSearching(true);
-        setTimeout(() => {
-            const order = getOrderById(id.toUpperCase());
+        try {
+            const order = await getOrderById(id.toUpperCase());
             setCurrentOrder(order);
+        } catch (error) {
+            console.error("Tracking error:", error);
+            setCurrentOrder(undefined);
+        } finally {
             setIsSearching(false);
-        }, 800);
+        }
     };
 
     const steps = [

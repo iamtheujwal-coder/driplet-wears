@@ -1,10 +1,18 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useOrders } from '../context/OrderContext';
 import { CheckCircle2 } from 'lucide-react';
 
+declare global {
+    interface Window {
+        Razorpay: any;
+    }
+}
+
 const Checkout = () => {
+    const { user } = useAuth();
     const { cart, subtotal, clearCart } = useCart();
     const { placeOrder } = useOrders();
     const navigate = useNavigate();
@@ -21,11 +29,52 @@ const Checkout = () => {
 
     const total = subtotal;
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const orderId = placeOrder(cart, total, { ...shipping, email: 'user@example.com' });
-        clearCart();
-        navigate(`/order-success?id=${orderId}`);
+
+        const options = {
+            key: "rzp_test_YourTestKey", // Provide actual test key
+            amount: total * 100, // Razorpay works in paise
+            currency: "INR",
+            name: "Driplet Syndicate",
+            description: "Premium Streetwear Order",
+            image: "/favicon.svg",
+            handler: async function (response: any) {
+                // Payment Success
+                try {
+                    const orderId = await placeOrder(cart, total, { 
+                        ...shipping, 
+                        email: user?.email || 'user@example.com' 
+                    });
+                    clearCart();
+                    navigate(`/order-success?id=${orderId}&payment_id=${response.razorpay_payment_id}`);
+                } catch (error) {
+                    console.error("Order failed to save to database:", error);
+                    alert("Payment succeeded but order failed to save. Please contact support.");
+                }
+            },
+            prefill: {
+                name: shipping.fullName,
+                email: user?.email || "",
+                contact: shipping.mobile
+            },
+            theme: {
+                color: "#ff3f6c"
+            }
+        };
+
+        try {
+            const rzp = new window.Razorpay(options);
+            rzp.on('payment.failed', function (response: any) {
+                console.error(response.error);
+                alert("Payment Failed. Please try again.");
+            });
+            rzp.open();
+        } catch (error) {
+            console.error("Razorpay SDK not loaded:", error);
+            // Fallback for when Razorpay is not loading (e.g. adblocker)
+            alert("Payment Gateway Failed to Load. Please disable Adblockers and try again.");
+        }
     };
 
     if (cart.length === 0) {
@@ -143,7 +192,7 @@ const Checkout = () => {
                             type="submit"
                             className="w-full bg-[#ff3f6c] text-white py-4 rounded-sm font-bold text-[14px] uppercase tracking-wider hover:bg-[#f33560]"
                         >
-                            Add Address
+                            Proceed To Pay
                         </button>
                     </div>
 
